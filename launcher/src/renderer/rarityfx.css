@@ -1,0 +1,97 @@
+/* 2.39: animated card backgrounds for the high rarities (shop, wardrobe, picks). app.js rarityBg() adds
+   <i class="rbg rbg-<kind>"> with a few <b> children behind the card's content. Everything below Legendary stays plain.
+   2.39.1 – speed: no blur filters, blend modes or animated shadows; every animation moves transform / opacity only and
+   plays only while the card is hovered (or picked). */
+.has-rbg { isolation: isolate; }
+/* the rounded corners come from the background itself; the moving layers are only clipped to the card's box (a rounded
+   clip would give every animated layer its own mask – expensive with dozens of cards on screen). Their colours fade out
+   before the corners. */
+.rbg { position: absolute; inset: 0; border-radius: inherit; overflow: clip; z-index: -1; pointer-events: none; contain: strict; }
+.rbg::before, .rbg::after, .rbg b { content: ''; position: absolute; pointer-events: none; }
+/* off screen: everything stands still (the first frame), the animated MYTHIC / ULTRA label as well */
+/* 2.39.1: the background only plays on the card under the mouse (and on the picked one in the wardrobe); all others
+   show a still frame – dozens of moving cards at once made the shop and wardrobe stutter */
+/* (no animation at all, not just paused: a paused transform animation still keeps its own compositor layer, and 350
+   cards x 5 layers made every frame of the page slow) */
+.has-rbg:not(:hover):not(.selected) .rbg::before, .has-rbg:not(:hover):not(.selected) .rbg::after, .has-rbg:not(:hover):not(.selected) .rbg b { animation-name: none !important; }
+/* MYTHIC / ULTRA labels on cards: the gradient stays, the moving shine (a repaint every frame) does not */
+:is(.shop-item, .cos-card, .bundle-head) .rarity:is(.mythic, .ultra) { animation: none; filter: none; }
+/* the old pulsing shadow of ULTRA cards repainted every card every frame – the background does the job now */
+.shop-section.ultra .shop-item.has-rbg { animation: cardIn 0.5s var(--ease) both; }
+@keyframes rbgSpin { to { transform: rotate(1turn); } }
+@keyframes rbgRise { 0% { transform: translateY(0) scale(1); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-230px) scale(0.4); opacity: 0; } }
+@keyframes rbgPulse { 0%, 100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
+@keyframes rbgDrift { 0%, 100% { transform: translate(-6%, -4%) scale(1); } 50% { transform: translate(6%, 5%) scale(1.15); } }
+@keyframes rbgDrift2 { 0%, 100% { transform: translate(5%, 6%) scale(1.1); } 50% { transform: translate(-7%, -5%) scale(0.95); } }
+@keyframes rbgTwinkle { 0%, 100% { opacity: 0.15; transform: scale(0.6); } 50% { opacity: 1; transform: scale(1); } }
+@keyframes rbgSweep { 0% { transform: translateX(-120%) skewX(-18deg); } 60%, 100% { transform: translateX(260%) skewX(-18deg); } }
+
+/* ---------------------------------------------------------------- ULTRA: molten – a dark crimson-to-violet card, a hot glow
+   rising from below, embers drifting up and a slow heat shimmer */
+.has-rbg.r-ultra { border-color: rgba(255, 106, 60, 0.6); box-shadow: 0 0 0 1px rgba(176, 60, 255, 0.25), 0 12px 32px -12px rgba(255, 70, 40, 0.75); }
+.rbg-ultra { background: linear-gradient(170deg, #2b0716 0%, #4d0a1f 34%, #3a0b3f 68%, #15061d 100%); }
+/* the glow: orange from below, violet and red high up – drifting slowly */
+.rbg-ultra::before { inset: -10%; background: radial-gradient(45% 32% at 50% 88%, rgba(255, 120, 30, 0.62), rgba(255, 50, 50, 0.22) 55%, transparent 75%),
+  radial-gradient(40% 30% at 22% 18%, rgba(170, 60, 255, 0.42), transparent 72%), radial-gradient(34% 26% at 82% 30%, rgba(255, 50, 90, 0.36), transparent 72%);
+  animation: rbgDrift 8s ease-in-out infinite; }
+/* the heat shimmer: a soft bright band sweeping now and then */
+.rbg-ultra::after { top: 0; bottom: 0; left: 0; width: 38%; background: linear-gradient(90deg, transparent, rgba(255, 190, 120, 0.14), transparent); animation: rbgSweep 5s ease-in-out infinite; }
+.rbg-ultra b { width: 4px; height: 4px; border-radius: 50%; bottom: -6px; background: #ffd58a; box-shadow: 0 0 6px 2px rgba(255, 110, 30, 0.85); animation: rbgRise 3.2s linear infinite; }
+.rbg-ultra b:nth-child(1) { left: 22%; }
+.rbg-ultra b:nth-child(2) { left: 34%; animation-delay: 1.3s; width: 3px; height: 3px; background: #ffb0f0; box-shadow: 0 0 6px 2px rgba(176, 60, 255, 0.85); }
+.rbg-ultra b:nth-child(3) { left: 72%; animation-delay: 0.6s; }
+.rbg-ultra b:nth-child(n+5) { display: none; }
+/* the hot core behind the item, breathing */
+.rbg-ultra b:nth-child(4) { left: 50%; top: 42%; bottom: auto; width: 150px; height: 150px; margin: -75px 0 0 -75px; background: radial-gradient(circle, rgba(255, 170, 90, 0.42), rgba(255, 60, 60, 0.16) 45%, transparent 70%); box-shadow: none; animation: rbgPulse 2.8s ease-in-out infinite; }
+
+/* ---------------------------------------------------------------- MYTHIC: a pink / cyan nebula with stars */
+.has-rbg.r-mythic { border-color: rgba(255, 77, 216, 0.4); box-shadow: 0 10px 30px -12px rgba(255, 77, 216, 0.6); }
+.rbg-mythic { background: radial-gradient(130% 100% at 50% 100%, #2a0a3a 0%, #120a2a 55%, #07081a 100%); }
+.rbg-mythic::before { inset: -10%; background: radial-gradient(34% 30% at 32% 40%, rgba(255, 77, 216, 0.45), transparent 72%), radial-gradient(30% 26% at 68% 64%, rgba(127, 233, 255, 0.36), transparent 72%),
+  radial-gradient(26% 22% at 64% 28%, rgba(160, 90, 255, 0.34), transparent 72%); animation: rbgDrift 9s ease-in-out infinite; }
+.rbg-mythic b { width: 3px; height: 3px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px 1px #ffb8f0; animation: rbgTwinkle 2.4s ease-in-out infinite; }
+.rbg-mythic b:nth-child(1) { left: 14%; top: 18%; }
+.rbg-mythic b:nth-child(2) { left: 80%; top: 12%; animation-delay: 0.7s; box-shadow: 0 0 6px 1px #9ff1ff; }
+.rbg-mythic b:nth-child(3) { left: 88%; top: 58%; animation-delay: 1.3s; }
+/* a slow ring of light orbiting the item */
+.rbg-mythic b:nth-child(4) { left: 50%; top: 40%; width: 140px; height: 140px; margin: -70px 0 0 -70px; background: none; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: none;
+  border-top-color: rgba(255, 120, 230, 0.7); border-right-color: rgba(127, 233, 255, 0.4); animation: rbgSpin 6s linear infinite; }
+.rbg-mythic b:nth-child(n+5) { display: none; }
+
+/* ---------------------------------------------------------------- LEGENDARY: a sunrise – turning golden rays and a shine */
+.has-rbg.r-legendary { border-color: rgba(255, 159, 67, 0.4); box-shadow: 0 10px 28px -12px rgba(255, 159, 67, 0.55); }
+.rbg-legendary { background: radial-gradient(120% 90% at 50% 100%, #4a2406 0%, #24140a 55%, #120c08 100%); }
+.rbg-legendary::before { left: 50%; top: 42%; width: 340px; height: 340px; margin: -170px 0 0 -170px; background: repeating-conic-gradient(from 0deg, rgba(255, 190, 90, 0.2) 0 8deg, transparent 8deg 22deg);
+  -webkit-mask: radial-gradient(circle, #000 10%, transparent 62%); mask: radial-gradient(circle, #000 10%, transparent 62%); animation: rbgSpin 26s linear infinite; }
+.rbg-legendary::after { top: 0; bottom: 0; left: 0; width: 45%; background: linear-gradient(90deg, transparent, rgba(255, 225, 160, 0.16), transparent); animation: rbgSweep 4.5s ease-in-out infinite; }
+.rbg-legendary b { left: 50%; top: 42%; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 200, 110, 0.45), transparent 68%); animation: rbgPulse 3.2s ease-in-out infinite; }
+.rbg-legendary b:nth-child(n+2) { display: none; }
+
+/* ---------------------------------------------------------------- EXCLUSIVE Discord: under water – light rays, caustics, bubbles */
+.has-rbg.r-discord { border-color: rgba(88, 101, 242, 0.55); box-shadow: 0 10px 30px -12px rgba(88, 101, 242, 0.8); }
+.rbg-discord { background: linear-gradient(180deg, #1a2fa0 0%, #10207a 35%, #0a1450 70%, #060a2a 100%); }
+.rbg-discord::before { inset: -20% -40% 30%; background: repeating-linear-gradient(100deg, rgba(160, 200, 255, 0.0) 0 18px, rgba(160, 200, 255, 0.16) 24px, rgba(160, 200, 255, 0) 34px);
+  -webkit-mask: linear-gradient(180deg, #000, transparent); mask: linear-gradient(180deg, #000, transparent); animation: rbgRays 6s ease-in-out infinite; }
+@keyframes rbgRays { 0%, 100% { transform: translateX(-6%); opacity: 0.75; } 50% { transform: translateX(6%); opacity: 1; } }
+.rbg-discord::after { inset: -10%; background: radial-gradient(14% 8% at 20% 30%, rgba(140, 200, 255, 0.25), transparent 70%), radial-gradient(18% 9% at 70% 20%, rgba(140, 200, 255, 0.22), transparent 70%),
+  radial-gradient(16% 8% at 45% 60%, rgba(120, 180, 255, 0.18), transparent 70%), radial-gradient(14% 7% at 80% 70%, rgba(235, 120, 200, 0.16), transparent 70%); animation: rbgDrift 7s ease-in-out infinite; }
+.rbg-discord b { bottom: -10px; width: 7px; height: 7px; border-radius: 50%; border: 1px solid rgba(210, 230, 255, 0.75); background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.7), rgba(150, 190, 255, 0.1) 60%); animation: rbgBubble 4s ease-in infinite; }
+@keyframes rbgBubble { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } 50% { transform: translate(6px, -130px); } 100% { transform: translate(-4px, -270px); opacity: 0; } }
+.rbg-discord b:nth-child(1) { left: 14%; }
+.rbg-discord b:nth-child(2) { left: 32%; animation-delay: 1.4s; width: 4px; height: 4px; }
+.rbg-discord b:nth-child(3) { left: 58%; animation-delay: 0.6s; width: 9px; height: 9px; }
+.rbg-discord b:nth-child(4) { left: 76%; animation-delay: 2.3s; width: 5px; height: 5px; }
+.rbg-discord b:nth-child(n+5) { display: none; }
+
+/* ---------------------------------------------------------------- EXCLUSIVE Slime+: gold and slime green, a crown of light */
+.has-rbg.r-plus { border-color: rgba(255, 201, 77, 0.55); box-shadow: 0 10px 30px -12px rgba(255, 201, 77, 0.7); }
+.rbg-plus { background: radial-gradient(120% 90% at 50% 100%, #3a2a06 0%, #1a1806 45%, #0c120a 100%); }
+.rbg-plus::before { inset: -35%; background: conic-gradient(from 0deg, transparent 0 8%, rgba(255, 201, 77, 0.26) 15%, transparent 24%, transparent 43%, rgba(124, 255, 107, 0.18) 52%, transparent 62%, transparent 76%, rgba(255, 230, 150, 0.22) 85%, transparent 94%); animation: rbgSpin 9s linear infinite; }
+.rbg-plus::after { top: 0; bottom: 0; left: 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255, 236, 170, 0.22), transparent); animation: rbgSweep 3.6s ease-in-out infinite; }
+.rbg-plus b { width: 4px; height: 4px; background: #ffe08a; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: rbgTwinkle 2s ease-in-out infinite; }
+.rbg-plus b:nth-child(1) { left: 16%; top: 20%; width: 8px; height: 8px; }
+.rbg-plus b:nth-child(2) { left: 80%; top: 16%; animation-delay: 0.6s; width: 10px; height: 10px; }
+.rbg-plus b:nth-child(3) { left: 84%; top: 62%; animation-delay: 1.2s; width: 7px; height: 7px; background: #b8ff9f; }
+.rbg-plus b:nth-child(n+4) { display: none; }
+
+@media (prefers-reduced-motion: reduce) { .rbg *, .rbg::before, .rbg::after, .rbg b { animation: none !important; } }

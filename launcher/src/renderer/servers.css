@@ -1,0 +1,87 @@
+/* Slime Client – 2.28: the Server Browser (servers.js) */
+.srv-bar { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; flex-wrap: wrap; }
+.srv-search { flex: 1; min-width: 240px; }
+.srv-list { display: flex; flex-direction: column; gap: 8px; padding-bottom: 18px; }
+.srv-card { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px; background: #ffffff08; border: 1px solid #ffffff12;
+  animation: galIn .35s var(--ease, ease) both; transition: border-color .2s, background .2s, transform .2s; }
+.srv-card:hover { border-color: rgba(var(--accent-rgb), .45); background: #ffffff0d; }
+.srv-card.down { opacity: .55; }
+.srv-icon { width: 56px; height: 56px; flex: none; border-radius: 10px; overflow: hidden; display: grid; place-items: center; background: #0006; image-rendering: pixelated; }
+.srv-icon img { width: 100%; height: 100%; }
+.srv-icon span { font: 800 24px/1 var(--display); color: var(--accent); }
+.srv-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.srv-title { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.srv-title b { font-size: 15.5px; margin-right: 4px; }
+.srv-motd { font-size: 12.5px; color: var(--sub); line-height: 1.35; max-height: 34px; overflow: hidden; font-family: var(--mono, ui-monospace, monospace); }
+.srv-meta { display: flex; align-items: center; gap: 12px; font-size: 12.5px; color: var(--sub); flex-wrap: wrap; }
+.srv-meta code { opacity: .7; }
+.srv-players b { color: var(--accent); font-size: 13.5px; }
+.srv-ping::before, .srv-status::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; background: currentColor; vertical-align: 1px; }
+.srv-ping.good { color: #6bff8a; } .srv-ping.ok { color: #ffd84d; } .srv-ping.bad { color: #ff6b6b; }
+.srv-status.off { color: #ff6b6b; }
+.srv-ver { padding: 1px 7px; border-radius: 6px; background: #ffffff0f; max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.srv-actions { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.srv-actions .btn { min-width: 92px; height: 32px; }
+.srv-owner { margin: 8px 0 24px; padding: 14px; border-radius: 14px; border: 1px dashed rgba(var(--accent-rgb), .4); display: flex; flex-direction: column; gap: 10px; }
+.srv-owner p { margin: 2px 0 0; color: var(--sub); font-size: 12.5px; }
+.srv-owner textarea { width: 100%; box-sizing: border-box; height: auto; min-height: 150px; padding: 10px 12px; resize: vertical; color: var(--text); line-height: 1.5;
+  font-family: var(--mono, ui-monospace, monospace); font-size: 12.5px; }
+.srv-owner .input-row { justify-content: flex-end; }
+
+/* 2.28: Achievements (achievements.js) */
+.ach-wrap { margin-top: 22px; }
+.ach-wrap.hidden { display: none; }
+.ach-head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px; font: 800 16px var(--display); }
+.ach-head small { color: var(--sub); font: 500 12px var(--font); }
+.ach-head .btn { margin-left: auto; height: 30px; }
+.ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.ach { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line); animation: rise .5s var(--ease) both; }
+.ach.ready { border-color: rgba(var(--accent-rgb), .6); box-shadow: 0 0 0 1px rgba(var(--accent-rgb), .25), 0 6px 24px rgba(var(--accent-rgb), .12); }
+.ach.got { opacity: .6; }
+.ach-ic { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 11px; background: #ffffff0d; font-size: 20px; }
+.ach.ready .ach-ic { background: rgba(var(--accent-rgb), .18); }
+.ach-b { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ach-b b { font-size: 14px; }
+.ach-b span, .ach-b small { color: var(--sub); font-size: 12px; }
+.ach-bar { height: 5px; margin: 4px 0 1px; border-radius: 3px; background: #ffffff12; overflow: hidden; }
+.ach-bar i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+.ach-pts { color: var(--sub); font-weight: 800; font-size: 13px; }
+.ach .btn { height: 32px; min-width: 64px; }
+
+/* 2.28: mod config editor (configeditor.js) */
+.cfg-card { width: min(920px, 94vw); height: min(640px, 88vh); display: flex; flex-direction: column; }
+.cfg-body { flex: 1; min-height: 0; display: flex; gap: 12px; }
+.cfg-files { width: 200px; flex: none; display: flex; flex-direction: column; gap: 4px; overflow: auto; }
+.cfg-files button { text-align: left; padding: 8px 10px; border-radius: 9px; color: var(--text); background: #ffffff08; border: 1px solid transparent; font-size: 12.5px; word-break: break-all; }
+.cfg-files button small { display: block; color: var(--sub); font-size: 11px; }
+.cfg-files button.active { border-color: rgba(var(--accent-rgb), .5); background: rgba(var(--accent-rgb), .1); }
+.cfg-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.cfg-tools { display: flex; gap: 10px; align-items: center; }
+.cfg-search { flex: 1; }
+.cfg-search.hidden { display: none; }
+.cfg-simple { flex: 1; overflow: auto; padding-right: 4px; }
+.cfg-simple.hidden, .cfg-text.hidden { display: none; }
+.cfg-sec { margin: 12px 0 4px; font: 800 12px/1 var(--display); letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); }
+.cfg-sec:first-child { margin-top: 2px; }
+.cfg-row { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 9px; }
+.cfg-row:nth-child(odd) { background: #ffffff05; }
+.cfg-row > div { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.cfg-row b { font-size: 13px; font-weight: 600; }
+.cfg-row small { color: var(--sub); font-size: 11.5px; }
+.cfg-in { width: 170px; height: 30px; flex: none; }
+.cfg-text { flex: 1; width: 100%; box-sizing: border-box; resize: none; font: 12.5px/1.5 var(--mono, ui-monospace, monospace); white-space: pre; tab-size: 2; }
+.cfg-none { padding: 40px 10px; color: var(--sub); text-align: center; display: flex; flex-direction: column; gap: 6px; }
+.cfg-none b { color: var(--text); font-size: 15px; }
+.cfg-foot { display: flex; align-items: center; gap: 10px; }
+.cfg-foot span { margin-right: auto; color: #ffd84d; font-size: 12.5px; }
+.cfg-chip { max-width: none; }
+
+/* 2.28: RAM recommendation */
+#mem-hint .mem-use { height: 26px; padding: 0 10px; margin-left: 8px; font-size: 12px; }
+#mem-hint .mem-ok { margin-left: 6px; color: var(--accent); font-weight: 700; }
+#mem-hint small { color: var(--sub); }
+.cfg-tools .search { flex: 1; min-width: 0; width: auto; max-width: none; }
+.cfg-row small { overflow-wrap: anywhere; }
+.cfg-simple::-webkit-scrollbar, .cfg-text::-webkit-scrollbar, .cfg-files::-webkit-scrollbar { width: 8px; height: 8px; }
+.cfg-simple::-webkit-scrollbar-track, .cfg-text::-webkit-scrollbar-track, .cfg-files::-webkit-scrollbar-track { background: transparent; }
+.cfg-simple::-webkit-scrollbar-thumb, .cfg-text::-webkit-scrollbar-thumb, .cfg-files::-webkit-scrollbar-thumb { background: #ffffff22; border-radius: 4px; }

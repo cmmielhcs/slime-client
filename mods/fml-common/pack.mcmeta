@@ -1,0 +1,9 @@
+{
+  "pack": {
+    "description": "Slime Client",
+    "pack_format": 34,
+    "supported_formats": [0, 999],
+    "min_format": 0,
+    "max_format": 999
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "targets": {
+    "blur": {}
+  },
+  "passes": [
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "slimeclient:post/motion_blur_clean",
+      "inputs": [
+        { "sampler_name": "In", "target": "minecraft:main" },
+        { "sampler_name": "Depth", "target": "minecraft:main", "use_depth_buffer": true },
+        { "sampler_name": "Motion", "location": "slimeclient:motion_data", "width": 3, "height": 1, "bilinear": false }
+      ],
+      "output": "blur"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        { "sampler_name": "In", "target": "blur" }
+      ],
+      "output": "minecraft:main",
+      "uniforms": {
+        "BlitConfig": [
+          { "name": "ColorModulate", "type": "vec4", "value": [1, 1, 1, 1] }
+        ]
+      }
+    }
+  ]
+}

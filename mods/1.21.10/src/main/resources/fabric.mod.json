@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "slimeclient",
+  "version": "${version}",
+  "name": "Slime Client",
+  "description": "Modules, HUD and cosmetics for Slime Client. Press Right Shift in-game.",
+  "authors": ["Slime Client"],
+  "license": "MIT",
+  "icon": "assets/slimeclient/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["net.slimeclient.fabric.FabricEntry"],
+    "voicechat": ["net.slimeclient.compat.VoiceClipPlugin"]
+  },
+  "mixins": ["slimeclient.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "fabric-api": "*",
+    "minecraft": ">=1.21.9 <1.21.11",
+    "java": ">=21"
+  }
+}

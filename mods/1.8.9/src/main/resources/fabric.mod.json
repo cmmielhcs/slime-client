@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "slimeclient",
+  "version": "${version}",
+  "name": "Slime Client",
+  "description": "Slime Client for Minecraft 1.8.9: HUD modules, PvP tools and Slime capes.",
+  "authors": ["Slime Client"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/slimeclient/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["net.slimeclient.SlimeClient"] },
+  "mixins": ["slimeclient.mixins.json"],
+  "depends": { "fabricloader": ">=0.15", "minecraft": "1.8.9", "java": ">=8" }
+}

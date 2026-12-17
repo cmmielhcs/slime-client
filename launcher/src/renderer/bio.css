@@ -1,0 +1,36 @@
+/* 2.30.1 partner bio (bio.js): the editor in the Wardrobe's Badges tab and the line over / under the name on the stage */
+.bio-editor { display: flex; flex-direction: column; gap: 14px; padding: 16px; margin: 2px 2px 18px; border-radius: 16px;
+  background: linear-gradient(135deg, rgba(145, 70, 255, 0.16), rgba(255, 79, 216, 0.06) 60%, rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(185, 140, 255, 0.35); box-shadow: 0 10px 30px rgba(80, 30, 160, 0.18); }
+.bio-head { display: flex; align-items: center; gap: 14px; }
+.bio-head > div { display: flex; flex-direction: column; gap: 2px; }
+.bio-head b { font-size: 15px; }
+.bio-head span { color: var(--sub); font-size: 12.5px; }
+.bio-badge { width: 40px; height: 40px; flex: none; image-rendering: pixelated; background-repeat: no-repeat; filter: drop-shadow(0 0 10px rgba(185, 140, 255, 0.55)); }
+.bio-input { position: relative; }
+.bio-input input { width: 100%; height: 44px; padding: 0 64px 0 14px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line);
+  color: var(--text); font-size: 15px; font-weight: 600; letter-spacing: 0.01em; transition: border-color 0.2s, box-shadow 0.2s; }
+.bio-input input:focus { outline: none; border-color: rgba(185, 140, 255, 0.7); box-shadow: 0 0 0 3px rgba(145, 70, 255, 0.2); }
+.bio-count { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; font-weight: 700; color: var(--mute); font-variant-numeric: tabular-nums; }
+.bio-count.full { color: #ffb36b; }
+.bio-style { position: relative; display: flex; flex-direction: column; gap: 14px; }
+.bio-style.locked > .nt-group, .bio-style.locked > .nt-row { opacity: 0.35; pointer-events: none; filter: saturate(0.6); }
+.bio-lock { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 14px; border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255, 201, 77, 0.14), rgba(255, 201, 77, 0.04)); border: 1px solid rgba(255, 201, 77, 0.35); }
+.bio-lock b { font-size: 13.5px; }
+.bio-lock span { flex: 1; min-width: 180px; color: var(--sub); font-size: 12.5px; }
+.bio-obs { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: rgba(124, 255, 107, 0.06); border: 1px solid rgba(124, 255, 107, 0.25); }
+.bio-obs > div { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.bio-obs b { font-size: 13.5px; }
+.bio-obs span { color: var(--sub); font-size: 12.5px; }
+.bio-icons button { min-width: 44px; font-size: 15px; }
+
+/* the stage: the bio over the name, or under it */
+.nametag-stage .nt-bio { display: inline-flex; padding: 3px 10px; border-radius: 6px; background: rgba(0, 0, 0, 0.28); font-family: inherit; line-height: 1.2; white-space: pre; }
+.nametag-stage .nt-bio.hidden { display: none; }
+.nametag-stage .nt-bio i { display: inline-block; font-style: normal; will-change: transform; }
+.nametag-stage .nt-bio.placeholder { opacity: 0.45; }
+.nametag-stage .nt-bio + .nt-tag { margin-top: -8px; }
+.nametag-stage.bio-below .nt-tag { order: 1; margin-top: 0; }
+.nametag-stage.bio-below .nt-bio { order: 2; margin-top: -8px; }
+.nametag-stage.bio-below small { order: 3; }

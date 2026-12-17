@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+run/
+.gradle/
+out/
+*.log
+*.jar
+!mods/*/gradle/wrapper/gradle-wrapper.jar
+.env*
+.idea/
+.vscode/

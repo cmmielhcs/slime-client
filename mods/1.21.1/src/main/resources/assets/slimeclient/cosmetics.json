@@ -1,0 +1,1890 @@
+{
+  "plusPrice": 5000,
+  "capes": [
+    {
+      "id": "singularity",
+      "name": "Singularity",
+      "rarity": "ultra",
+      "accent": "#FF3B5C",
+      "price": 10000,
+      "frames": 32
+    },
+    {
+      "id": "slime",
+      "name": "Slime",
+      "rarity": "legendary",
+      "accent": "#7CFF6B",
+      "price": 0
+    },
+    {
+      "id": "slimeplus",
+      "name": "Slime+",
+      "rarity": "exclusive",
+      "accent": "#FFC94D",
+      "price": null
+    },
+    {
+      "id": "discord",
+      "name": "Discord Cape",
+      "rarity": "exclusive",
+      "accent": "#5865F2",
+      "price": null,
+      "glow": true,
+      "frames": 32,
+      "frameMs": 90,
+      "discord": true
+    },
+    {
+      "id": "hypernova",
+      "name": "Hypernova",
+      "rarity": "mythic",
+      "accent": "#FF5AD2",
+      "price": 2500,
+      "glow": true,
+      "frames": 16
+    },
+    {
+      "id": "koipond",
+      "name": "Koi Pond",
+      "rarity": "mythic",
+      "accent": "#FF6A3C",
+      "price": 2500,
+      "glow": true,
+      "frames": 16
+    },
+    {
+      "id": "starchart",
+      "name": "Star Chart",
+      "rarity": "legendary",
+      "accent": "#E6BE62",
+      "price": 1200
+    },
+    {
+      "id": "liquidchrome",
+      "name": "Liquid Chrome",
+      "rarity": "legendary",
+      "accent": "#C9D2E2",
+      "price": 1200
+    },
+    {
+      "id": "coralreef",
+      "name": "Coral Reef",
+      "rarity": "epic",
+      "accent": "#FF6F91",
+      "price": 750
+    },
+    {
+      "id": "goldmarble",
+      "name": "Gold Marble",
+      "rarity": "epic",
+      "accent": "#E6C068",
+      "price": 750
+    },
+    {
+      "id": "autumnleaves",
+      "name": "Autumn Leaves",
+      "rarity": "rare",
+      "accent": "#E8582A",
+      "price": 400
+    },
+    {
+      "id": "watermelon",
+      "name": "Watermelon",
+      "rarity": "rare",
+      "accent": "#FF3B55",
+      "price": 400
+    },
+    {
+      "id": "cosmic",
+      "name": "Cosmic Rift",
+      "rarity": "mythic",
+      "accent": "#FF4DD8",
+      "price": 2500,
+      "frames": 16
+    },
+    {
+      "id": "molten",
+      "name": "Molten Core",
+      "rarity": "mythic",
+      "accent": "#FF6A1F",
+      "price": 2500,
+      "frames": 16
+    },
+    {
+      "id": "voidstorm",
+      "name": "Void Storm",
+      "rarity": "mythic",
+      "accent": "#B04DFF",
+      "price": 2500,
+      "frames": 16
+    },
+    {
+      "id": "prism",
+      "name": "Prismatic",
+      "rarity": "mythic",
+      "accent": "#7CFFE9",
+      "price": 2500,
+      "frames": 16
+    },
+    {
+      "id": "midnight",
+      "name": "Midnight",
+      "rarity": "legendary",
+      "accent": "#5CFF7A",
+      "price": 1200
+    },
+    {
+      "id": "royal",
+      "name": "Royal",
+      "rarity": "legendary",
+      "accent": "#F5C542",
+      "price": 1200
+    },
+    {
+      "id": "galaxy",
+      "name": "Galaxy",
+      "rarity": "epic",
+      "accent": "#B47CFF",
+      "price": 750
+    },
+    {
+      "id": "inferno",
+      "name": "Inferno",
+      "rarity": "epic",
+      "accent": "#FF7A1A",
+      "price": 750
+    },
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "rarity": "epic",
+      "accent": "#4DFFC3",
+      "price": 750
+    },
+    {
+      "id": "sunset",
+      "name": "Synth Sunset",
+      "rarity": "epic",
+      "accent": "#FF5FA2",
+      "price": 750
+    },
+    {
+      "id": "ocean",
+      "name": "Ocean",
+      "rarity": "rare",
+      "accent": "#3FC8FF",
+      "price": 400
+    },
+    {
+      "id": "sakura",
+      "name": "Sakura",
+      "rarity": "rare",
+      "accent": "#FF9FC4",
+      "price": 400
+    },
+    {
+      "id": "toxic",
+      "name": "Toxic Drip",
+      "rarity": "rare",
+      "accent": "#B6FF3B",
+      "price": 400
+    },
+    {
+      "id": "circuit",
+      "name": "Neon Circuit",
+      "rarity": "epic",
+      "accent": "#3DF2FF",
+      "price": 750
+    },
+    {
+      "id": "camo",
+      "name": "Forest Camo",
+      "rarity": "rare",
+      "accent": "#6E8B3D",
+      "price": 400
+    },
+    {
+      "id": "checker",
+      "name": "Racing Checker",
+      "rarity": "rare",
+      "accent": "#FF3B3B",
+      "price": 400
+    },
+    {
+      "id": "honeycomb",
+      "name": "Honeycomb",
+      "rarity": "rare",
+      "accent": "#FFB21A",
+      "price": 400
+    },
+    {
+      "id": "thunder",
+      "name": "Thunderstorm",
+      "rarity": "epic",
+      "accent": "#FFE35A",
+      "price": 750
+    },
+    {
+      "id": "glacier",
+      "name": "Glacier",
+      "rarity": "epic",
+      "accent": "#9FE8FF",
+      "price": 750
+    },
+    {
+      "id": "scales",
+      "name": "Dragon Scale",
+      "rarity": "legendary",
+      "accent": "#2FE08A",
+      "price": 1200
+    },
+    {
+      "id": "risingsun",
+      "name": "Rising Sun",
+      "rarity": "legendary",
+      "accent": "#FF4040",
+      "price": 1200
+    },
+    {
+      "id": "starfall",
+      "name": "Starfall",
+      "rarity": "mythic",
+      "accent": "#9FD8FF",
+      "price": 2500,
+      "frames": 16
+    },
+    {
+      "id": "plasma",
+      "name": "Plasma Core",
+      "rarity": "mythic",
+      "accent": "#3DE8FF",
+      "price": 2500,
+      "frames": 16
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian Rift",
+      "rarity": "epic",
+      "accent": "#9B4DFF",
+      "price": 750
+    },
+    {
+      "id": "carbon",
+      "name": "Carbon Fiber",
+      "rarity": "rare",
+      "accent": "#E0262F",
+      "price": 400
+    },
+    {
+      "id": "matrix",
+      "name": "Matrix",
+      "rarity": "epic",
+      "accent": "#3DFF6E",
+      "price": 750
+    },
+    {
+      "id": "vaporwave",
+      "name": "Vaporwave",
+      "rarity": "epic",
+      "accent": "#FF4FD8",
+      "price": 750
+    },
+    {
+      "id": "bloodmoon",
+      "name": "Blood Moon",
+      "rarity": "legendary",
+      "accent": "#FF3B3B",
+      "price": 1200
+    },
+    {
+      "id": "copper",
+      "name": "Oxidized Copper",
+      "rarity": "rare",
+      "accent": "#4FD1B0",
+      "price": 400
+    },
+    {
+      "id": "matrixcode",
+      "name": "Matrix Code",
+      "rarity": "mythic",
+      "accent": "#3DFF6E",
+      "price": 2500,
+      "frames": 16
+    },
+    {
+      "id": "roulette",
+      "name": "Roulette",
+      "rarity": "mythic",
+      "accent": "#E0262F",
+      "price": 2500,
+      "frames": 16
+    }
+  ],
+  "shields": [
+    {
+      "id": "eventhorizon",
+      "name": "Event Horizon",
+      "rarity": "ultra",
+      "accent": "#FF3B5C",
+      "price": 10000,
+      "frames": 32,
+      "kind": "blackhole"
+    },
+    {
+      "id": "slime",
+      "name": "Slime",
+      "rarity": "legendary",
+      "accent": "#7CFF6B",
+      "price": 1200
+    },
+    {
+      "id": "slimeplus",
+      "name": "Slime+",
+      "rarity": "exclusive",
+      "accent": "#FFC94D",
+      "price": null
+    },
+    {
+      "id": "hypernova",
+      "name": "Hypernova",
+      "rarity": "mythic",
+      "accent": "#FF5AD2",
+      "price": 2500,
+      "glow": true,
+      "frames": 16
+    },
+    {
+      "id": "koipond",
+      "name": "Koi Pond",
+      "rarity": "mythic",
+      "accent": "#FF6A3C",
+      "price": 2500,
+      "glow": true,
+      "frames": 16
+    },
+    {
+      "id": "starchart",
+      "name": "Star Chart",
+      "rarity": "legendary",
+      "accent": "#E6BE62",
+      "price": 1200
+    },
+    {
+      "id": "liquidchrome",
+      "name": "Liquid Chrome",
+      "rarity": "legendary",
+      "accent": "#C9D2E2",
+      "price": 1200
+    },
+    {
+      "id": "coralreef",
+      "name": "Coral Reef",
+      "rarity": "epic",
+      "accent": "#FF6F91",
+      "price": 750
+    },
+    {
+      "id": "goldmarble",
+      "name": "Gold Marble",
+      "rarity": "epic",
+      "accent": "#E6C068",
+      "price": 750
+    },
+    {
+      "id": "autumnleaves",
+      "name": "Autumn Leaves",
+      "rarity": "rare",
+      "accent": "#E8582A",
+      "price": 400
+    },
+    {
+      "id": "watermelon",
+      "name": "Watermelon",
+      "rarity": "rare",
+      "accent": "#FF3B55",
+      "price": 400
+    },
+    {
+      "id": "cosmic",
+      "name": "Cosmic Aegis",
+      "rarity": "mythic",
+      "accent": "#FF4DD8",
+      "price": 2500,
+      "frames": 16
+    },
+    {
+      "id": "molten",
+      "name": "Molten Bulwark",
+      "rarity": "mythic",
+      "accent": "#FF6A1F",
+      "price": 2500,
+      "frames": 16
+    },
+    {
+      "id": "voidstorm",
+      "name": "Void Bastion",
+      "rarity": "mythic",
+      "accent": "#B04DFF",
+      "price": 2500,
+      "frames": 16
+    },
+    {
+      "id": "prism",
+      "name": "Prism Ward",
+      "rarity": "mythic",
+      "accent": "#7CFFE9",
+      "price": 2500,
+      "frames": 16
+    },
+    {
+      "id": "midnight",
+      "name": "Midnight",
+      "rarity": "legendary",
+      "accent": "#5CFF7A",
+      "price": 1200
+    },
+    {
+      "id": "royal",
+      "name": "Royal",
+      "rarity": "legendary",
+      "accent": "#F5C542",
+      "price": 1200
+    },
+    {
+      "id": "galaxy",
+      "name": "Galaxy",
+      "rarity": "epic",
+      "accent": "#B47CFF",
+      "price": 750
+    },
+    {
+      "id": "inferno",
+      "name": "Inferno",
+      "rarity": "epic",
+      "accent": "#FF7A1A",
+      "price": 750
+    },
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "rarity": "epic",
+      "accent": "#4DFFC3",
+      "price": 750
+    },
+    {
+      "id": "ocean",
+      "name": "Ocean",
+      "rarity": "rare",
+      "accent": "#3FC8FF",
+      "price": 400
+    },
+    {
+      "id": "toxic",
+      "name": "Toxic Drip",
+      "rarity": "rare",
+      "accent": "#B6FF3B",
+      "price": 400
+    },
+    {
+      "id": "circuit",
+      "name": "Neon Circuit",
+      "rarity": "epic",
+      "accent": "#3DF2FF",
+      "price": 750
+    },
+    {
+      "id": "camo",
+      "name": "Forest Camo",
+      "rarity": "rare",
+      "accent": "#6E8B3D",
+      "price": 400
+    },
+    {
+      "id": "checker",
+      "name": "Racing Checker",
+      "rarity": "rare",
+      "accent": "#FF3B3B",
+      "price": 400
+    },
+    {
+      "id": "honeycomb",
+      "name": "Honeycomb",
+      "rarity": "rare",
+      "accent": "#FFB21A",
+      "price": 400
+    },
+    {
+      "id": "thunder",
+      "name": "Thunderstorm",
+      "rarity": "epic",
+      "accent": "#FFE35A",
+      "price": 750
+    },
+    {
+      "id": "glacier",
+      "name": "Glacier",
+      "rarity": "epic",
+      "accent": "#9FE8FF",
+      "price": 750
+    },
+    {
+      "id": "scales",
+      "name": "Dragon Scale",
+      "rarity": "legendary",
+      "accent": "#2FE08A",
+      "price": 1200
+    },
+    {
+      "id": "risingsun",
+      "name": "Rising Sun",
+      "rarity": "legendary",
+      "accent": "#FF4040",
+      "price": 1200
+    },
+    {
+      "id": "thunderstrike",
+      "name": "Thunderstrike",
+      "rarity": "mythic",
+      "accent": "#B58CFF",
+      "price": 2500,
+      "frames": 16,
+      "kind": "shaped",
+      "outline": [
+        [
+          -7.5,
+          -10.5
+        ],
+        [
+          -3,
+          -11.5
+        ],
+        [
+          0,
+          -10.2
+        ],
+        [
+          3,
+          -11.5
+        ],
+        [
+          7.5,
+          -10.5
+        ],
+        [
+          7.6,
+          -2.5
+        ],
+        [
+          5.6,
+          4
+        ],
+        [
+          0,
+          11.8
+        ],
+        [
+          -5.6,
+          4
+        ],
+        [
+          -7.6,
+          -2.5
+        ]
+      ],
+      "style": "thunder"
+    },
+    {
+      "id": "bonewarden",
+      "name": "Bone Warden",
+      "rarity": "mythic",
+      "accent": "#FF3030",
+      "price": 2500,
+      "frames": 16,
+      "kind": "shaped",
+      "outline": [
+        [
+          -8,
+          -9.5
+        ],
+        [
+          -5,
+          -12
+        ],
+        [
+          0,
+          -10.3
+        ],
+        [
+          5,
+          -12
+        ],
+        [
+          8,
+          -9.5
+        ],
+        [
+          6.8,
+          -4
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          5,
+          7.2
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          -5,
+          7.2
+        ],
+        [
+          -8,
+          2
+        ],
+        [
+          -6.8,
+          -4
+        ]
+      ],
+      "style": "bones"
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian Rift",
+      "rarity": "epic",
+      "accent": "#9B4DFF",
+      "price": 750
+    },
+    {
+      "id": "carbon",
+      "name": "Carbon Fiber",
+      "rarity": "rare",
+      "accent": "#E0262F",
+      "price": 400
+    },
+    {
+      "id": "matrix",
+      "name": "Matrix",
+      "rarity": "epic",
+      "accent": "#3DFF6E",
+      "price": 750
+    },
+    {
+      "id": "vaporwave",
+      "name": "Vaporwave",
+      "rarity": "epic",
+      "accent": "#FF4FD8",
+      "price": 750
+    },
+    {
+      "id": "bloodmoon",
+      "name": "Blood Moon",
+      "rarity": "legendary",
+      "accent": "#FF3B3B",
+      "price": 1200
+    },
+    {
+      "id": "copper",
+      "name": "Oxidized Copper",
+      "rarity": "rare",
+      "accent": "#4FD1B0",
+      "price": 400
+    },
+    {
+      "id": "matrixcode",
+      "name": "Matrix Firewall",
+      "rarity": "mythic",
+      "accent": "#3DFF6E",
+      "price": 2500,
+      "frames": 16
+    },
+    {
+      "id": "luckywheel",
+      "name": "Lucky Wheel",
+      "rarity": "mythic",
+      "accent": "#FFC94D",
+      "price": 2500,
+      "frames": 32,
+      "kind": "wheel"
+    }
+  ],
+  "wings": [
+    {
+      "id": "devil",
+      "name": "Abyssal Devil",
+      "rarity": "ultra",
+      "accent": "#FF3B5C",
+      "price": 10000,
+      "glow": true,
+      "frames": 32,
+      "kind": "devil"
+    },
+    {
+      "id": "hypernova",
+      "name": "Hypernova",
+      "rarity": "mythic",
+      "accent": "#FF5AD2",
+      "price": 2500,
+      "glow": true,
+      "frames": 16
+    },
+    {
+      "id": "koipond",
+      "name": "Koi Pond",
+      "rarity": "mythic",
+      "accent": "#FF6A3C",
+      "price": 2500,
+      "glow": true,
+      "frames": 16
+    },
+    {
+      "id": "starchart",
+      "name": "Star Chart",
+      "rarity": "legendary",
+      "accent": "#E6BE62",
+      "price": 1200
+    },
+    {
+      "id": "liquidchrome",
+      "name": "Liquid Chrome",
+      "rarity": "legendary",
+      "accent": "#C9D2E2",
+      "price": 1200
+    },
+    {
+      "id": "coralreef",
+      "name": "Coral Reef",
+      "rarity": "epic",
+      "accent": "#FF6F91",
+      "price": 750
+    },
+    {
+      "id": "goldmarble",
+      "name": "Gold Marble",
+      "rarity": "epic",
+      "accent": "#E6C068",
+      "price": 750
+    },
+    {
+      "id": "autumnleaves",
+      "name": "Autumn Leaves",
+      "rarity": "rare",
+      "accent": "#E8582A",
+      "price": 400
+    },
+    {
+      "id": "watermelon",
+      "name": "Watermelon",
+      "rarity": "rare",
+      "accent": "#FF3B55",
+      "price": 400
+    },
+    {
+      "id": "black",
+      "name": "Solid Black",
+      "rarity": "epic",
+      "accent": "#3A3A46",
+      "price": 750
+    },
+    {
+      "id": "crimson",
+      "name": "Crimson",
+      "rarity": "rare",
+      "accent": "#E0303A",
+      "price": 400
+    },
+    {
+      "id": "frost",
+      "name": "Frost",
+      "rarity": "rare",
+      "accent": "#BFE6FF",
+      "price": 400
+    },
+    {
+      "id": "ocean",
+      "name": "Ocean",
+      "rarity": "rare",
+      "accent": "#3FA2FF",
+      "price": 400
+    },
+    {
+      "id": "emerald",
+      "name": "Emerald",
+      "rarity": "rare",
+      "accent": "#3BD16F",
+      "price": 400
+    },
+    {
+      "id": "amethyst",
+      "name": "Amethyst",
+      "rarity": "epic",
+      "accent": "#B27CFF",
+      "price": 750
+    },
+    {
+      "id": "cosmic",
+      "name": "Cosmic",
+      "rarity": "mythic",
+      "accent": "#FF4DD8",
+      "price": 2500,
+      "glow": true,
+      "frames": 16
+    },
+    {
+      "id": "molten",
+      "name": "Molten",
+      "rarity": "mythic",
+      "accent": "#FF6A1F",
+      "price": 2500,
+      "glow": true,
+      "frames": 16
+    },
+    {
+      "id": "matrixwings",
+      "name": "Matrix",
+      "rarity": "mythic",
+      "accent": "#3DFF6E",
+      "price": 2500,
+      "glow": true,
+      "frames": 16
+    },
+    {
+      "id": "aces",
+      "name": "Aces",
+      "rarity": "legendary",
+      "accent": "#F2F2F2",
+      "price": 1200
+    },
+    {
+      "id": "gilded",
+      "name": "Gilded",
+      "rarity": "legendary",
+      "accent": "#FFCC4D",
+      "price": 1200
+    },
+    {
+      "id": "venom",
+      "name": "Venom",
+      "rarity": "epic",
+      "accent": "#7CFF4D",
+      "price": 750
+    },
+    {
+      "id": "vampire",
+      "name": "Vampire",
+      "rarity": "rare",
+      "accent": "#FF2A4A",
+      "price": 400
+    },
+    {
+      "id": "pixel",
+      "name": "Pixel Bat",
+      "rarity": "rare",
+      "accent": "#B27CFF",
+      "price": 400
+    },
+    {
+      "id": "glass",
+      "name": "Stained Glass",
+      "rarity": "epic",
+      "accent": "#3F7BFF",
+      "price": 750,
+      "sheer": true
+    },
+    {
+      "id": "sakura",
+      "name": "Sakura",
+      "rarity": "rare",
+      "accent": "#FF8AB8",
+      "price": 400
+    },
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "rarity": "mythic",
+      "accent": "#7CFFC4",
+      "price": 2500,
+      "glow": true,
+      "frames": 16,
+      "sheer": true
+    },
+    {
+      "id": "nightshade",
+      "name": "Nightshade",
+      "rarity": "mythic",
+      "accent": "#7A86C8",
+      "price": 2500,
+      "frames": 16,
+      "kind": "feathered"
+    },
+    {
+      "id": "jagged",
+      "name": "Jagged Demon",
+      "rarity": "epic",
+      "accent": "#FF3B3B",
+      "price": 750
+    },
+    {
+      "id": "chained",
+      "name": "Chained",
+      "rarity": "legendary",
+      "accent": "#9AA0AA",
+      "price": 1200,
+      "frames": 16
+    },
+    {
+      "id": "angel",
+      "name": "Angel",
+      "rarity": "epic",
+      "accent": "#E6EDF7",
+      "price": 750
+    },
+    {
+      "id": "monarch",
+      "name": "Monarch",
+      "rarity": "rare",
+      "accent": "#FFA02E",
+      "price": 400
+    },
+    {
+      "id": "crystal",
+      "name": "Crystal Shards",
+      "rarity": "legendary",
+      "accent": "#7FDCFF",
+      "price": 1200,
+      "sheer": true
+    },
+    {
+      "id": "mech",
+      "name": "Mech",
+      "rarity": "epic",
+      "accent": "#46F0FF",
+      "price": 750
+    },
+    {
+      "id": "bone",
+      "name": "Bone Wings",
+      "rarity": "rare",
+      "accent": "#E8DDB5",
+      "price": 400
+    },
+    {
+      "id": "tattered",
+      "name": "Tattered Wraith",
+      "rarity": "rare",
+      "accent": "#8FBCB0",
+      "price": 400,
+      "sheer": true
+    },
+    {
+      "id": "storm",
+      "name": "Storm",
+      "rarity": "mythic",
+      "accent": "#7FD7FF",
+      "price": 2500,
+      "glow": true,
+      "frames": 16
+    },
+    {
+      "id": "seraph",
+      "name": "Seraph",
+      "rarity": "mythic",
+      "accent": "#FFC94D",
+      "price": 2500,
+      "glow": true,
+      "frames": 16
+    },
+    {
+      "id": "black_mini",
+      "name": "Solid Black Mini",
+      "rarity": "epic",
+      "accent": "#3A3A46",
+      "price": 450,
+      "base": "black",
+      "scale": 0.6
+    },
+    {
+      "id": "crimson_mini",
+      "name": "Crimson Mini",
+      "rarity": "rare",
+      "accent": "#E0303A",
+      "price": 250,
+      "base": "crimson",
+      "scale": 0.6
+    },
+    {
+      "id": "frost_mini",
+      "name": "Frost Mini",
+      "rarity": "rare",
+      "accent": "#BFE6FF",
+      "price": 250,
+      "base": "frost",
+      "scale": 0.6
+    },
+    {
+      "id": "ocean_mini",
+      "name": "Ocean Mini",
+      "rarity": "rare",
+      "accent": "#3FA2FF",
+      "price": 250,
+      "base": "ocean",
+      "scale": 0.6
+    },
+    {
+      "id": "emerald_mini",
+      "name": "Emerald Mini",
+      "rarity": "rare",
+      "accent": "#3BD16F",
+      "price": 250,
+      "base": "emerald",
+      "scale": 0.6
+    },
+    {
+      "id": "amethyst_mini",
+      "name": "Amethyst Mini",
+      "rarity": "epic",
+      "accent": "#B27CFF",
+      "price": 450,
+      "base": "amethyst",
+      "scale": 0.6
+    },
+    {
+      "id": "cosmic_mini",
+      "name": "Cosmic Mini",
+      "rarity": "mythic",
+      "accent": "#FF4DD8",
+      "price": 1500,
+      "glow": true,
+      "frames": 16,
+      "base": "cosmic",
+      "scale": 0.6
+    },
+    {
+      "id": "molten_mini",
+      "name": "Molten Mini",
+      "rarity": "mythic",
+      "accent": "#FF6A1F",
+      "price": 1500,
+      "glow": true,
+      "frames": 16,
+      "base": "molten",
+      "scale": 0.6
+    },
+    {
+      "id": "matrixwings_mini",
+      "name": "Matrix Mini",
+      "rarity": "mythic",
+      "accent": "#3DFF6E",
+      "price": 1500,
+      "glow": true,
+      "frames": 16,
+      "base": "matrixwings",
+      "scale": 0.6
+    },
+    {
+      "id": "aces_mini",
+      "name": "Aces Mini",
+      "rarity": "legendary",
+      "accent": "#F2F2F2",
+      "price": 700,
+      "base": "aces",
+      "scale": 0.6
+    },
+    {
+      "id": "gilded_mini",
+      "name": "Gilded Mini",
+      "rarity": "legendary",
+      "accent": "#FFCC4D",
+      "price": 700,
+      "base": "gilded",
+      "scale": 0.6
+    },
+    {
+      "id": "venom_mini",
+      "name": "Venom Mini",
+      "rarity": "epic",
+      "accent": "#7CFF4D",
+      "price": 450,
+      "base": "venom",
+      "scale": 0.6
+    },
+    {
+      "id": "vampire_mini",
+      "name": "Vampire Mini",
+      "rarity": "rare",
+      "accent": "#FF2A4A",
+      "price": 250,
+      "base": "vampire",
+      "scale": 0.6
+    },
+    {
+      "id": "pixel_mini",
+      "name": "Pixel Bat Mini",
+      "rarity": "rare",
+      "accent": "#B27CFF",
+      "price": 250,
+      "base": "pixel",
+      "scale": 0.6
+    },
+    {
+      "id": "glass_mini",
+      "name": "Stained Glass Mini",
+      "rarity": "epic",
+      "accent": "#3F7BFF",
+      "price": 450,
+      "sheer": true,
+      "base": "glass",
+      "scale": 0.6
+    },
+    {
+      "id": "sakura_mini",
+      "name": "Sakura Mini",
+      "rarity": "rare",
+      "accent": "#FF8AB8",
+      "price": 250,
+      "base": "sakura",
+      "scale": 0.6
+    },
+    {
+      "id": "aurora_mini",
+      "name": "Aurora Mini",
+      "rarity": "mythic",
+      "accent": "#7CFFC4",
+      "price": 1500,
+      "glow": true,
+      "frames": 16,
+      "sheer": true,
+      "base": "aurora",
+      "scale": 0.6
+    },
+    {
+      "id": "nightshade_mini",
+      "name": "Nightshade Mini",
+      "rarity": "mythic",
+      "accent": "#7A86C8",
+      "price": 1500,
+      "frames": 16,
+      "kind": "feathered",
+      "base": "nightshade",
+      "scale": 0.6
+    },
+    {
+      "id": "jagged_mini",
+      "name": "Jagged Demon Mini",
+      "rarity": "epic",
+      "accent": "#FF3B3B",
+      "price": 450,
+      "base": "jagged",
+      "scale": 0.6
+    },
+    {
+      "id": "chained_mini",
+      "name": "Chained Mini",
+      "rarity": "legendary",
+      "accent": "#9AA0AA",
+      "price": 700,
+      "frames": 16,
+      "base": "chained",
+      "scale": 0.6
+    },
+    {
+      "id": "angel_mini",
+      "name": "Angel Mini",
+      "rarity": "epic",
+      "accent": "#E6EDF7",
+      "price": 450,
+      "base": "angel",
+      "scale": 0.6
+    },
+    {
+      "id": "monarch_mini",
+      "name": "Monarch Mini",
+      "rarity": "rare",
+      "accent": "#FFA02E",
+      "price": 250,
+      "base": "monarch",
+      "scale": 0.6
+    },
+    {
+      "id": "crystal_mini",
+      "name": "Crystal Shards Mini",
+      "rarity": "legendary",
+      "accent": "#7FDCFF",
+      "price": 700,
+      "sheer": true,
+      "base": "crystal",
+      "scale": 0.6
+    },
+    {
+      "id": "mech_mini",
+      "name": "Mech Mini",
+      "rarity": "epic",
+      "accent": "#46F0FF",
+      "price": 450,
+      "base": "mech",
+      "scale": 0.6
+    },
+    {
+      "id": "bone_mini",
+      "name": "Bone Wings Mini",
+      "rarity": "rare",
+      "accent": "#E8DDB5",
+      "price": 250,
+      "base": "bone",
+      "scale": 0.6
+    },
+    {
+      "id": "tattered_mini",
+      "name": "Tattered Wraith Mini",
+      "rarity": "rare",
+      "accent": "#8FBCB0",
+      "price": 250,
+      "sheer": true,
+      "base": "tattered",
+      "scale": 0.6
+    },
+    {
+      "id": "storm_mini",
+      "name": "Storm Mini",
+      "rarity": "mythic",
+      "accent": "#7FD7FF",
+      "price": 1500,
+      "glow": true,
+      "frames": 16,
+      "base": "storm",
+      "scale": 0.6
+    },
+    {
+      "id": "seraph_mini",
+      "name": "Seraph Mini",
+      "rarity": "mythic",
+      "accent": "#FFC94D",
+      "price": 1500,
+      "glow": true,
+      "frames": 16,
+      "base": "seraph",
+      "scale": 0.6
+    }
+  ],
+  "bandanas": [
+    {
+      "id": "horizon",
+      "name": "Gravity Well",
+      "rarity": "ultra",
+      "accent": "#FF3B5C",
+      "price": 10000,
+      "frames": 32,
+      "kind": "blackhole"
+    },
+    {
+      "id": "halo",
+      "name": "Halo",
+      "rarity": "mythic",
+      "accent": "#FFE27A",
+      "price": 2500,
+      "frames": 16,
+      "kind": "halo"
+    },
+    {
+      "id": "inferno",
+      "name": "Inferno Crown",
+      "rarity": "mythic",
+      "accent": "#FF6A1F",
+      "price": 2500,
+      "frames": 16,
+      "kind": "firering"
+    },
+    {
+      "id": "matrixband",
+      "name": "Matrix",
+      "rarity": "mythic",
+      "accent": "#3DFF6E",
+      "price": 2500,
+      "frames": 16
+    },
+    {
+      "id": "pokerchip",
+      "name": "Poker Chip",
+      "rarity": "mythic",
+      "accent": "#E0262F",
+      "price": 2500,
+      "frames": 16,
+      "kind": "chip"
+    },
+    {
+      "id": "tiger",
+      "name": "Tiger",
+      "rarity": "rare",
+      "accent": "#FF9A2E",
+      "price": 400
+    },
+    {
+      "id": "starry",
+      "name": "Starry Night",
+      "rarity": "epic",
+      "accent": "#6FA8FF",
+      "price": 750
+    },
+    {
+      "id": "lightning",
+      "name": "Lightning Strike",
+      "rarity": "epic",
+      "accent": "#FFE23D",
+      "price": 750
+    },
+    {
+      "id": "cherry",
+      "name": "Cherry Blossom",
+      "rarity": "rare",
+      "accent": "#FF9AC8",
+      "price": 400
+    },
+    {
+      "id": "hacker",
+      "name": "Hacker",
+      "rarity": "epic",
+      "accent": "#3DFF6E",
+      "price": 750
+    },
+    {
+      "id": "velvet",
+      "name": "Royal Velvet",
+      "rarity": "legendary",
+      "accent": "#FFC94D",
+      "price": 1200
+    },
+    {
+      "id": "slime",
+      "name": "Slime",
+      "rarity": "rare",
+      "accent": "#7CFF6B",
+      "price": 400
+    },
+    {
+      "id": "classic",
+      "name": "Classic Red",
+      "rarity": "rare",
+      "accent": "#FF4D4D",
+      "price": 400
+    },
+    {
+      "id": "midnight",
+      "name": "Midnight",
+      "rarity": "epic",
+      "accent": "#5CFF7A",
+      "price": 750
+    },
+    {
+      "id": "galaxy",
+      "name": "Galaxy",
+      "rarity": "epic",
+      "accent": "#B47CFF",
+      "price": 750
+    },
+    {
+      "id": "slimeplus",
+      "name": "Slime+",
+      "rarity": "exclusive",
+      "accent": "#FFC94D",
+      "price": null
+    },
+    {
+      "id": "discord",
+      "name": "Discord Bandana",
+      "rarity": "exclusive",
+      "accent": "#5865F2",
+      "price": null,
+      "frames": 32,
+      "frameMs": 90,
+      "discord": true
+    },
+    {
+      "id": "hypernova",
+      "name": "Hypernova",
+      "rarity": "mythic",
+      "accent": "#FF5AD2",
+      "price": 2500,
+      "frames": 16
+    },
+    {
+      "id": "koipond",
+      "name": "Koi Pond",
+      "rarity": "mythic",
+      "accent": "#FF6A3C",
+      "price": 2500,
+      "frames": 16
+    },
+    {
+      "id": "starchart",
+      "name": "Star Chart",
+      "rarity": "legendary",
+      "accent": "#E6BE62",
+      "price": 1200
+    },
+    {
+      "id": "liquidchrome",
+      "name": "Liquid Chrome",
+      "rarity": "legendary",
+      "accent": "#C9D2E2",
+      "price": 1200
+    },
+    {
+      "id": "coralreef",
+      "name": "Coral Reef",
+      "rarity": "epic",
+      "accent": "#FF6F91",
+      "price": 750
+    },
+    {
+      "id": "goldmarble",
+      "name": "Gold Marble",
+      "rarity": "epic",
+      "accent": "#E6C068",
+      "price": 750
+    },
+    {
+      "id": "autumnleaves",
+      "name": "Autumn Leaves",
+      "rarity": "rare",
+      "accent": "#E8582A",
+      "price": 400
+    },
+    {
+      "id": "watermelon",
+      "name": "Watermelon",
+      "rarity": "rare",
+      "accent": "#FF3B55",
+      "price": 400
+    },
+    {
+      "id": "cosmic",
+      "name": "Cosmic",
+      "rarity": "mythic",
+      "accent": "#FF4DD8",
+      "price": 2500,
+      "frames": 16
+    },
+    {
+      "id": "molten",
+      "name": "Molten",
+      "rarity": "mythic",
+      "accent": "#FF6A1F",
+      "price": 2500,
+      "frames": 16
+    },
+    {
+      "id": "camo",
+      "name": "Forest Camo",
+      "rarity": "rare",
+      "accent": "#6E8B3D",
+      "price": 400
+    },
+    {
+      "id": "checker",
+      "name": "Racing Checker",
+      "rarity": "rare",
+      "accent": "#FF3B3B",
+      "price": 400
+    },
+    {
+      "id": "denim",
+      "name": "Denim Paisley",
+      "rarity": "rare",
+      "accent": "#3F6FD8",
+      "price": 400
+    },
+    {
+      "id": "ninja",
+      "name": "Ninja",
+      "rarity": "rare",
+      "accent": "#E0262F",
+      "price": 400
+    },
+    {
+      "id": "flame",
+      "name": "Hot Rod Flames",
+      "rarity": "epic",
+      "accent": "#FF7A1A",
+      "price": 750
+    },
+    {
+      "id": "neon",
+      "name": "Neon Lines",
+      "rarity": "epic",
+      "accent": "#FF4FD8",
+      "price": 750
+    },
+    {
+      "id": "goldleaf",
+      "name": "Gold Leaf",
+      "rarity": "legendary",
+      "accent": "#F5C542",
+      "price": 1200
+    },
+    {
+      "id": "skull",
+      "name": "Skull & Bones",
+      "rarity": "legendary",
+      "accent": "#F2F2F2",
+      "price": 1200
+    },
+    {
+      "id": "voidstorm",
+      "name": "Void Storm",
+      "rarity": "mythic",
+      "accent": "#B04DFF",
+      "price": 2500,
+      "frames": 16
+    },
+    {
+      "id": "prism",
+      "name": "Prismatic",
+      "rarity": "mythic",
+      "accent": "#7CFFE9",
+      "price": 2500,
+      "frames": 16
+    }
+  ],
+  "companions": [
+    {
+      "id": "blackhole",
+      "name": "Black Hole",
+      "rarity": "ultra",
+      "accent": "#FF3B5C",
+      "price": 10000,
+      "glow": true,
+      "frames": 16,
+      "kind": "blackhole"
+    },
+    {
+      "id": "slime",
+      "name": "Slime",
+      "rarity": "rare",
+      "accent": "#7CFF6B",
+      "price": 400,
+      "kind": "slime"
+    },
+    {
+      "id": "ember",
+      "name": "Ember Dragon",
+      "rarity": "legendary",
+      "accent": "#FF6A2A",
+      "price": 1200,
+      "kind": "dragon"
+    },
+    {
+      "id": "frost",
+      "name": "Frost Dragon",
+      "rarity": "epic",
+      "accent": "#7FE3FF",
+      "price": 750,
+      "kind": "dragon"
+    },
+    {
+      "id": "emerald",
+      "name": "Emerald Dragon",
+      "rarity": "epic",
+      "accent": "#3DFF8A",
+      "price": 750,
+      "kind": "dragon"
+    },
+    {
+      "id": "shadow",
+      "name": "Shadow Dragon",
+      "rarity": "legendary",
+      "accent": "#B45CFF",
+      "price": 1200,
+      "kind": "dragon"
+    },
+    {
+      "id": "phoenix",
+      "name": "Phoenix",
+      "rarity": "mythic",
+      "accent": "#FF6A1F",
+      "price": 2500,
+      "frames": 16,
+      "kind": "phoenix"
+    },
+    {
+      "id": "wisp",
+      "name": "Astral Wisp",
+      "rarity": "mythic",
+      "accent": "#FF4DD8",
+      "price": 2500,
+      "frames": 16,
+      "kind": "wisp"
+    },
+    {
+      "id": "matrixgem",
+      "name": "Matrix Emerald",
+      "rarity": "mythic",
+      "accent": "#3DFF6E",
+      "price": 2500,
+      "glow": true,
+      "frames": 16,
+      "kind": "gem"
+    },
+    {
+      "id": "slots",
+      "name": "Slot Machine",
+      "rarity": "mythic",
+      "accent": "#FFC94D",
+      "price": 2500,
+      "frames": 16,
+      "kind": "slots"
+    }
+  ],
+  "deaths": [
+    {
+      "id": "supernova",
+      "name": "Supernova",
+      "rarity": "mythic",
+      "accent": "#FF5AD2",
+      "price": 2500,
+      "kind": "nova"
+    },
+    {
+      "id": "meteorstrike",
+      "name": "Meteor Strike",
+      "rarity": "mythic",
+      "accent": "#FF8A2A",
+      "price": 2500,
+      "kind": "meteor"
+    },
+    {
+      "id": "pixelshatter",
+      "name": "Pixel Shatter",
+      "rarity": "legendary",
+      "accent": "#2FA8B8",
+      "price": 1200,
+      "kind": "pixels"
+    },
+    {
+      "id": "skylanterns",
+      "name": "Sky Lanterns",
+      "rarity": "legendary",
+      "accent": "#FFB45A",
+      "price": 1200,
+      "kind": "lanterns"
+    },
+    {
+      "id": "confettipop",
+      "name": "Confetti Pop",
+      "rarity": "epic",
+      "accent": "#FFD23F",
+      "price": 750,
+      "kind": "confetti"
+    },
+    {
+      "id": "autumnwhirl",
+      "name": "Autumn Whirl",
+      "rarity": "epic",
+      "accent": "#F08A1A",
+      "price": 750,
+      "kind": "leaves"
+    },
+    {
+      "id": "bubblepop",
+      "name": "Bubble Pop",
+      "rarity": "rare",
+      "accent": "#BFF4FF",
+      "price": 400,
+      "kind": "bubbles"
+    },
+    {
+      "id": "poof",
+      "name": "Poof!",
+      "rarity": "rare",
+      "accent": "#D8DCE6",
+      "price": 400,
+      "kind": "poof"
+    },
+    {
+      "id": "slime",
+      "name": "Slime Splat",
+      "rarity": "rare",
+      "accent": "#7CFF6B",
+      "price": 400,
+      "kind": "slime"
+    },
+    {
+      "id": "soul",
+      "name": "Soul Escape",
+      "rarity": "epic",
+      "accent": "#4FE3FF",
+      "price": 750,
+      "kind": "soul"
+    },
+    {
+      "id": "thunder",
+      "name": "Thunder Strike",
+      "rarity": "epic",
+      "accent": "#9FD8FF",
+      "price": 750,
+      "kind": "thunder"
+    },
+    {
+      "id": "firework",
+      "name": "Firework Finale",
+      "rarity": "legendary",
+      "accent": "#FF4FD8",
+      "price": 1200,
+      "kind": "firework"
+    },
+    {
+      "id": "dragon",
+      "name": "Ender Dragon Death",
+      "rarity": "mythic",
+      "accent": "#C77DFF",
+      "price": 2500,
+      "frames": 16,
+      "kind": "dragon"
+    },
+    {
+      "id": "chips",
+      "name": "Casino Chips",
+      "rarity": "legendary",
+      "accent": "#FFC94D",
+      "price": 1200,
+      "kind": "chips"
+    }
+  ],
+  "bundleDiscount": 0.25,
+  "bundles": [
+    {
+      "id": "blackhole",
+      "name": "Black Hole Bundle",
+      "rarity": "ultra",
+      "accent": "#FF3B5C",
+      "items": [
+        {
+          "type": "companions",
+          "id": "blackhole"
+        },
+        {
+          "type": "capes",
+          "id": "singularity"
+        },
+        {
+          "type": "shields",
+          "id": "eventhorizon"
+        },
+        {
+          "type": "bandanas",
+          "id": "horizon"
+        }
+      ]
+    },
+    {
+      "id": "matrix",
+      "name": "Matrix Bundle",
+      "rarity": "mythic",
+      "accent": "#3DFF6E",
+      "items": [
+        {
+          "type": "capes",
+          "id": "matrixcode"
+        },
+        {
+          "type": "wings",
+          "id": "matrixwings"
+        },
+        {
+          "type": "shields",
+          "id": "matrixcode"
+        },
+        {
+          "type": "bandanas",
+          "id": "matrixband"
+        },
+        {
+          "type": "companions",
+          "id": "matrixgem"
+        }
+      ]
+    },
+    {
+      "id": "gambler",
+      "name": "Gambler Bundle",
+      "rarity": "mythic",
+      "accent": "#FFC94D",
+      "items": [
+        {
+          "type": "capes",
+          "id": "roulette"
+        },
+        {
+          "type": "shields",
+          "id": "luckywheel"
+        },
+        {
+          "type": "wings",
+          "id": "aces"
+        },
+        {
+          "type": "bandanas",
+          "id": "pokerchip"
+        },
+        {
+          "type": "companions",
+          "id": "slots"
+        }
+      ]
+    }
+  ],
+  "emotes": [
+    {
+      "id": "bighead",
+      "name": "Big Head",
+      "rarity": "common",
+      "accent": "#B04BFF",
+      "price": 750,
+      "fun": true
+    },
+    {
+      "id": "chair",
+      "name": "Chair",
+      "rarity": "common",
+      "accent": "#FF9A2E",
+      "price": 750,
+      "fun": true
+    },
+    {
+      "id": "pancake",
+      "name": "Pancake",
+      "rarity": "common",
+      "accent": "#9FB4D8",
+      "price": 750,
+      "fun": true
+    },
+    {
+      "id": "noodle",
+      "name": "Noodle Arms",
+      "rarity": "common",
+      "accent": "#35E0C0",
+      "price": 750,
+      "fun": true
+    },
+    {
+      "id": "headpop",
+      "name": "Head Pop",
+      "rarity": "common",
+      "accent": "#FF4A3A",
+      "price": 750,
+      "fun": true
+    },
+    {
+      "id": "helicopter",
+      "name": "Helicopter",
+      "rarity": "common",
+      "accent": "#4FA8FF",
+      "price": 750,
+      "fun": true
+    }
+  ]
+}

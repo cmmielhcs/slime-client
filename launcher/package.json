@@ -1,0 +1,53 @@
+{
+  "name": "slime-client",
+  "productName": "Slime Client",
+  "version": "2.40.0",
+  "description": "Slime Client - a fast, beautiful Minecraft launcher",
+  "main": "src/main/main.js",
+  "author": "Slime Client",
+  "license": "SEE LICENSE IN ../LICENSE",
+  "scripts": {
+    "start": "electron .",
+    "cosmetics": "node ../tools/gen-cosmetics.js",
+    "predist": "node ../tools/gen-modules-json.js && node ../tools/sync-module-count.js && node ../tools/slim-loader-jars.js",
+    "dist": "electron-builder --win",
+    "dist:store": "electron-builder --win appx"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "electron-updater": "^6.8.11",
+    "minecraft-launcher-core": "^3.18.2",
+    "msmc": "^5.0.5",
+    "skinview3d": "^3.1.0",
+    "sql.js": "^1.11.0"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "pngjs": "^7.0.0"
+  },
+  "build": {
+    "appId": "net.slimeclient.launcher",
+    "productName": "Slime Client",
+    "icon": "assets/icon.png",
+    "files": ["src/**/*", "assets/**/*", "node_modules/**/*", "package.json"],
+    "extraResources": [{ "from": "resources", "to": "resources" }],
+    "win": { "target": "nsis" },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Slime-Client-Setup-${version}.${ext}"
+    },
+    "appx": {
+      "displayName": "Slime Client Launcher",
+      "applicationId": "SlimeClient",
+      "backgroundColor": "#0b0f0c",
+      "languages": ["en-US", "de-DE"],
+      "showNameOnTiles": true,
+      "minVersion": "10.0.17763.0",
+      "maxVersionTested": "10.0.26100.0",
+      "artifactName": "Slime-Client-${version}.${ext}"
+    },
+    "publish": [{ "provider": "generic", "url": "https://slime-server-ayman.fly.dev/updates/" }]
+  }
+}

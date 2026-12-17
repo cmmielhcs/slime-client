@@ -1,0 +1,45 @@
+Slime Client Source-Available License
+Copyright (c) 2026 Slime Client. All rights reserved.
+
+This repository contains the source code of the Slime Client launcher and the Slime Client
+Minecraft mods (the "Software"). The source is published so that everyone can see what the
+Software does. It is NOT open source, and no rights are granted except the ones listed below.
+
+1. You MAY
+   a. read, study and review the source code;
+   b. build and run the Software on your own computer for personal, non-commercial use and to
+      check that the official releases match this source;
+   c. propose changes to the official project (issues and pull requests on this repository).
+
+2. You may NOT, without prior written permission from the Slime Client owner
+   a. publish, distribute, sell, rent or sublicense the Software, modified or not, in source or
+      compiled form, or any substantial part of it;
+   b. release, host or advertise your own client, launcher, mod or service that is based on or
+      contains the Software or parts of it (forks outside of GitHub's own fork feature, re-uploads
+      and mirrors included);
+   c. use the Software, or anything built from it, to cheat, to get Slimepoints, cosmetics or
+      other items without paying for them, or to attack, overload or misuse the Slime Client
+      servers or other players;
+   d. use the names "Slime Client", "Slimepoints", "Slime+", the slime logo or other branding in
+      a way that suggests your project is official or endorsed.
+
+3. Not included
+   Cosmetic artwork, 3D models, sounds, voice lines and other paid content are not part of this
+   repository and are not licensed by it. Fonts in this repository keep their own licenses
+   (SIL Open Font License, see the *-OFL.txt files next to them). Third-party libraries keep
+   their own licenses.
+
+4. Contributions
+   By sending a pull request or other contribution you agree that it may be used, changed and
+   released as part of Slime Client under this license or any other license chosen by the owner.
+
+5. Termination
+   Any use outside these terms ends all rights given by this license automatically.
+
+6. No warranty
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT
+   SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY
+   ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
+
+The official downloads are only available from the Slime Client website and the Slime Client
+launcher's built-in updater.

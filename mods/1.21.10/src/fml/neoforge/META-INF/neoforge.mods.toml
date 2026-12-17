@@ -1,0 +1,25 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+showAsResourcePack = false
+
+[[mods]]
+modId = "slimeclient"
+version = "${version}"
+displayName = "Slime Client"
+authors = "Slime Client"
+description = '''Modules, HUD and cosmetics for Slime Client. Press Right Shift in-game.'''
+logoFile = "assets/slimeclient/icon.png"
+
+[[mixins]]
+config = "slimeclient.mixins.json"
+
+[[mixins]]
+config = "slimeclient.fml.mixins.json"
+
+[[dependencies.slimeclient]]
+modId = "minecraft"
+type = "required"
+versionRange = "${mcRange}"
+ordering = "NONE"
+side = "CLIENT"

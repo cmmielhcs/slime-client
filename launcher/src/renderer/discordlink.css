@@ -1,0 +1,162 @@
+/* Link your Discord (2.39) – discordlink.js */
+:root { --dc: #5865F2; --dc2: #EB459E; --dc3: #3DD6FF; }
+
+/* ---------------------------------------------------------------- the shop card */
+#discord-link-card:empty { display: none; }
+#discord-link-card { margin-top: 16px; }
+.dl-card {
+  position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px 24px;
+  padding: 24px 28px; border-radius: 20px; isolation: isolate;
+  background: radial-gradient(120% 160% at 0% 0%, rgba(88, 101, 242, 0.42), transparent 55%), radial-gradient(90% 120% at 100% 100%, rgba(235, 69, 158, 0.22), transparent 60%), linear-gradient(135deg, #10123a, #0b0d22 60%, #0a0b1a);
+  border: 1px solid rgba(120, 135, 255, 0.4); box-shadow: 0 24px 60px -24px rgba(88, 101, 242, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  animation: cardIn 0.6s var(--ease) both; transition: height 0.7s var(--ease), opacity 0.5s, transform 0.7s var(--ease), margin 0.7s var(--ease), padding 0.7s var(--ease);
+}
+.dl-card.gone { height: 0 !important; padding-top: 0; padding-bottom: 0; opacity: 0; transform: scale(0.92) translateY(-10px); border-width: 0; margin: 0; }
+.dl-stars { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.dl-aurora { position: absolute; inset: -40%; z-index: -2; pointer-events: none; opacity: 0.55; filter: blur(30px);
+  background: conic-gradient(from 0deg at 50% 50%, transparent 0 15%, rgba(88, 101, 242, 0.55) 25%, transparent 38%, rgba(235, 69, 158, 0.35) 55%, transparent 68%, rgba(61, 214, 255, 0.3) 82%, transparent 92%);
+  animation: dlSpin 18s linear infinite; }
+@keyframes dlSpin { to { transform: rotate(1turn); } }
+.dl-shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 35%, rgba(190, 200, 255, 0.13) 50%, transparent 65%); background-size: 250% 100%; animation: shine 5.5s ease-in-out infinite; }
+
+.dl-logo { position: relative; width: 84px; height: 84px; display: grid; place-items: center; border-radius: 24px; background: linear-gradient(145deg, #6b77ff, var(--dc) 55%, #3c45c2);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18) inset, 0 12px 34px -6px rgba(88, 101, 242, 0.9); animation: hover 4s ease-in-out infinite; }
+.dl-logo .dl-clyde { width: 48px; fill: #fff; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3)); }
+.dl-logo i { position: absolute; inset: 0; border-radius: 26px; border: 2px solid rgba(140, 155, 255, 0.7); animation: dlRing 2.4s ease-out infinite; }
+.dl-logo i:nth-child(2) { animation-delay: 0.8s; border-color: rgba(235, 69, 158, 0.6); }
+.dl-logo i:nth-child(3) { animation-delay: 1.6s; border-color: rgba(61, 214, 255, 0.5); }
+@keyframes dlRing { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(1.65); opacity: 0; border-radius: 40px; } }
+
+.dl-copy { min-width: 0; }
+.dl-tag { font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em; color: #a9b3ff; }
+.dl-copy h3 { font: 900 30px var(--display); line-height: 1.05; margin: 3px 0 8px; }
+.dl-copy h3 span { background: linear-gradient(90deg, #8ea1ff, #fff 40%, #f18ac6 70%, #8ea1ff); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: dlText 4s linear infinite; }
+@keyframes dlText { to { background-position: -200% 0; } }
+.dl-copy p { color: #ccd2f0; font-size: 13.5px; opacity: 0.9; margin: 0; max-width: 560px; }
+
+.dl-btn { position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 14px; border: 0; cursor: pointer; overflow: hidden;
+  font: 800 14.5px var(--font, inherit); color: #fff; background: linear-gradient(135deg, #6b77ff, var(--dc) 50%, #4752c4);
+  box-shadow: 0 10px 30px -8px rgba(88, 101, 242, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.25); transition: transform 0.2s var(--ease), box-shadow 0.2s; }
+.dl-btn::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%); background-size: 250% 100%; animation: shine 3s ease-in-out infinite; }
+.dl-btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 16px 40px -8px rgba(88, 101, 242, 1), 0 0 0 3px rgba(140, 155, 255, 0.35); }
+.dl-btn:active { transform: scale(0.98); }
+.dl-btn .dl-clyde { width: 22px; fill: #fff; }
+
+.dl-rewards { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.dl-reward { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 14px; background: rgba(88, 101, 242, 0.1); border: 1px solid rgba(140, 155, 255, 0.2);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s var(--ease); position: relative; min-width: 0; }
+.dl-reward:hover { background: rgba(88, 101, 242, 0.18); border-color: rgba(140, 155, 255, 0.45); transform: translateY(-2px); }
+.dl-reward canvas { width: 58px; height: 58px; object-fit: contain; flex: none; border-radius: 10px; background: radial-gradient(circle, rgba(88, 101, 242, 0.35), transparent 70%); image-rendering: pixelated; }
+.dl-reward b { display: block; font-size: 13.5px; }
+.dl-reward span:not(.dl-perk-ic) { display: block; font-size: 11.5px; color: #aab3dc; }
+.dl-reward .rarity.exclusive { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
+.dl-perk-ic { width: 58px; height: 58px; flex: none; display: grid; place-items: center; border-radius: 10px; background: radial-gradient(circle, rgba(235, 69, 158, 0.3), transparent 70%); }
+.dl-perk-ic svg { width: 28px; height: 28px; fill: none; stroke: #f18ac6; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(235, 69, 158, 0.6)); }
+
+/* shop item cards */
+.btn.discord-only { background: linear-gradient(135deg, #6b77ff, var(--dc)); color: #fff; border: 0; }
+.price.discord-price { color: #a9b3ff; font-weight: 700; }
+
+/* profile card chip */
+.pc-discord { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color: #fff;
+  background: rgba(88, 101, 242, 0.85); box-shadow: 0 0 12px rgba(88, 101, 242, 0.5); vertical-align: middle; }
+.pc-discord svg { width: 13px; fill: #fff; }
+
+/* Settings row */
+.dl-settings { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(88, 101, 242, 0.1); border: 1px solid rgba(140, 155, 255, 0.2); }
+.dl-settings:empty { display: none; }
+.dl-settings > div { flex: 1; min-width: 0; }
+.dl-settings b { display: block; font-size: 13px; }
+.dl-settings small { color: var(--muted, #9aa); font-size: 11.5px; }
+.dl-set-ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--dc); flex: none; }
+.dl-set-ic svg { width: 20px; fill: #fff; }
+
+/* ---------------------------------------------------------------- the window */
+.dlx { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; background: rgba(5, 6, 20, 0.72); backdrop-filter: blur(10px); animation: dlxIn 0.3s ease both; }
+.dlx.out { animation: dlxOut 0.3s ease both; }
+@keyframes dlxIn { from { opacity: 0; } }
+@keyframes dlxOut { to { opacity: 0; } }
+.dlx.won { background: radial-gradient(circle at 50% 45%, rgba(88, 101, 242, 0.45), rgba(5, 6, 20, 0.85) 60%); }
+.dlx-stars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.dlx-card { position: relative; width: min(620px, 92vw); padding: 30px 32px 22px; border-radius: 24px; text-align: center; overflow: hidden;
+  background: radial-gradient(110% 80% at 50% 0%, rgba(88, 101, 242, 0.35), transparent 60%), linear-gradient(180deg, #12143c, #0b0c22);
+  border: 1px solid rgba(140, 155, 255, 0.35); box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.8), 0 0 80px -30px rgba(88, 101, 242, 0.9);
+  animation: dlxPop 0.45s var(--ease) both; transition: opacity 0.28s, transform 0.28s; }
+.dlx-card.fade { opacity: 0; transform: scale(0.94); }
+@keyframes dlxPop { from { opacity: 0; transform: scale(0.9) translateY(14px); } }
+.dlx-close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 10px; border: 0; background: rgba(255, 255, 255, 0.06); cursor: pointer; display: grid; place-items: center; }
+.dlx-close svg { width: 16px; stroke: #cfd5ff; stroke-width: 2.2; fill: none; stroke-linecap: round; }
+.dlx-close:hover { background: rgba(255, 255, 255, 0.14); }
+.dlx-pair { display: flex; align-items: center; justify-content: center; gap: 0; margin: 4px 0 16px; }
+.dlx-orb { width: 74px; height: 74px; border-radius: 22px; display: grid; place-items: center; position: relative; }
+.dlx-orb.d { background: linear-gradient(145deg, #6b77ff, var(--dc) 55%, #3c45c2); box-shadow: 0 10px 30px -6px rgba(88, 101, 242, 0.9); }
+.dlx-orb.d .dl-clyde { width: 42px; fill: #fff; }
+.dlx-orb.s { background: linear-gradient(145deg, #1f3a20, #0f1d10); box-shadow: 0 10px 30px -6px rgba(124, 255, 107, 0.45); border: 1px solid rgba(124, 255, 107, 0.3); }
+.dlx-orb.s img { width: 48px; image-rendering: pixelated; }
+.dlx-beam { position: relative; width: 120px; height: 4px; margin: 0 6px; border-radius: 4px; background: linear-gradient(90deg, rgba(88, 101, 242, 0.5), rgba(124, 255, 107, 0.4)); overflow: visible; }
+.dlx-beam i { position: absolute; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px #8ea1ff, 0 0 4px #fff; animation: dlBeam 1.5s linear infinite; }
+.dlx-beam i:nth-child(2) { animation-delay: 0.5s; background: #f6b6dc; }
+.dlx-beam i:nth-child(3) { animation-delay: 1s; background: #b9ffb0; }
+@keyframes dlBeam { 0% { left: -4px; opacity: 0; transform: scale(0.4); } 15% { opacity: 1; transform: scale(1); } 85% { opacity: 1; } 100% { left: calc(100% - 4px); opacity: 0; transform: scale(0.4); } }
+.dlx-card h2 { font: 900 30px var(--display); margin: 0 0 8px; }
+.dlx-card h2 span { color: #a9b3ff; }
+.dlx-sub { color: #c4cae8; font-size: 14px; margin: 0 auto 16px; max-width: 470px; }
+.dlx-get { text-align: left; }
+.dlx-get h5 { margin: 0 0 8px; font-size: 11px; letter-spacing: 0.14em; color: #8f99d8; text-transform: uppercase; }
+.dlx-list, .dlx-won { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: left; }
+.dlx-won { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 6px 0 4px; }
+.dlx-list .dl-reward { flex-direction: column; text-align: center; padding: 12px 8px; gap: 6px; }
+.dlx-list .dl-reward canvas, .dlx-list .dl-perk-ic { width: 64px; height: 64px; }
+.dlx-status { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 18px 0 12px; padding: 11px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 600;
+  background: rgba(88, 101, 242, 0.12); border: 1px solid rgba(140, 155, 255, 0.25); color: #dfe3ff; }
+.dlx-status.bad { background: rgba(255, 80, 90, 0.12); border-color: rgba(255, 110, 120, 0.35); color: #ffc2c6; }
+.dlx-status.bad .dlx-spin { display: none; }
+.dlx-spin { width: 16px; height: 16px; border-radius: 50%; border: 2.5px solid rgba(255, 255, 255, 0.18); border-top-color: #8ea1ff; animation: r360 0.8s linear infinite; flex: none; }
+@keyframes r360 { to { transform: rotate(1turn); } }
+.dlx-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.dlx-fine { display: block; margin-top: 14px; color: #8088b4; font-size: 11.5px; }
+
+/* the show */
+.dlx-card.won { padding-top: 26px; animation: dlxWin 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) both; border-color: rgba(160, 172, 255, 0.6); }
+@keyframes dlxWin { from { opacity: 0; transform: scale(0.6); } }
+.dlx-rings { position: absolute; left: 50%; top: 82px; width: 0; height: 0; pointer-events: none; }
+.dlx-rings i { position: absolute; left: -60px; top: -60px; width: 120px; height: 120px; border-radius: 50%; border: 3px solid rgba(140, 155, 255, 0.8); animation: dlShock 1.6s ease-out infinite; }
+.dlx-rings i:nth-child(2) { animation-delay: 0.5s; border-color: rgba(235, 69, 158, 0.7); }
+.dlx-rings i:nth-child(3) { animation-delay: 1s; border-color: rgba(61, 214, 255, 0.6); }
+@keyframes dlShock { from { transform: scale(0.6); opacity: 1; } to { transform: scale(3.6); opacity: 0; } }
+.dlx-hero { position: relative; width: 112px; height: 112px; margin: 0 auto 14px; border-radius: 32px; display: grid; place-items: center;
+  background: linear-gradient(145deg, #7984ff, var(--dc) 55%, #3c45c2); box-shadow: 0 0 0 6px rgba(88, 101, 242, 0.25), 0 0 60px rgba(88, 101, 242, 0.9);
+  animation: dlHero 0.9s cubic-bezier(0.2, 1.6, 0.4, 1) 0.1s both, dlGlow 2.2s ease-in-out 1s infinite; }
+.dlx-hero .dl-clyde { width: 64px; fill: #fff; }
+@keyframes dlHero { 0% { transform: scale(0) rotate(-200deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes dlGlow { 50% { box-shadow: 0 0 0 10px rgba(88, 101, 242, 0.18), 0 0 90px rgba(235, 69, 158, 0.75); } }
+.dlx-check { position: absolute; right: -10px; bottom: -10px; width: 40px; height: 40px; border-radius: 50%; background: #23a55a; display: grid; place-items: center;
+  box-shadow: 0 0 0 4px #10123a, 0 6px 18px rgba(35, 165, 90, 0.7); animation: dlCheck 0.5s cubic-bezier(0.2, 1.8, 0.4, 1) 0.75s both; }
+.dlx-check svg { width: 24px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; animation: dlDraw 0.35s ease 1.05s forwards; }
+@keyframes dlCheck { from { transform: scale(0); } }
+@keyframes dlDraw { to { stroke-dashoffset: 0; } }
+.dlx-tag { display: inline-block; font-size: 11px; font-weight: 900; letter-spacing: 0.22em; color: #b9c2ff; animation: dlUp 0.5s var(--ease) 0.45s both; }
+.dlx-card.won h2 { animation: dlUp 0.5s var(--ease) 0.55s both; }
+.dlx-card.won h2 span { background: linear-gradient(90deg, #8ea1ff, #fff 40%, #f18ac6 70%, #8ea1ff); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: dlText 3s linear infinite; }
+.dlx-card.won .dlx-sub { animation: dlUp 0.5s var(--ease) 0.62s both; }
+.dlx-card.won .dlx-actions { margin-top: 16px; animation: dlUp 0.5s var(--ease) 1.3s both; }
+@keyframes dlUp { from { opacity: 0; transform: translateY(12px); } }
+.dlx-unlock { animation: dlFly 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) both; overflow: visible; }
+.dlx-unlock:nth-child(1) { --from: -120px; }
+.dlx-unlock:nth-child(2) { --from: 120px; }
+@keyframes dlFly { from { opacity: 0; transform: translateX(var(--from, 0)) scale(0.7) rotate(-6deg); } }
+.dlx-stamp { position: absolute; top: -8px; right: -6px; padding: 3px 8px; border-radius: 6px; font-style: normal; font-size: 10px; font-weight: 900; letter-spacing: 0.12em;
+  color: #fff; background: #23a55a; box-shadow: 0 4px 14px rgba(35, 165, 90, 0.6); transform: rotate(8deg); animation: dlStamp 0.4s cubic-bezier(0.2, 2, 0.4, 1) both; animation-delay: inherit; }
+@keyframes dlStamp { 0% { opacity: 0; transform: rotate(8deg) scale(2.4); } 100% { opacity: 1; transform: rotate(8deg) scale(1); } }
+.dlx-bit { position: fixed; z-index: 9100; width: 8px; height: 8px; border-radius: 2px; pointer-events: none; animation: dlBit 1.5s cubic-bezier(0.15, 0.7, 0.3, 1) both; }
+@keyframes dlBit { 0% { transform: translate(-50%, -50%) scale(var(--s)); opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 60px)) rotate(var(--r)) scale(0); opacity: 0; } }
+
+@media (max-width: 980px) { .dl-card { grid-template-columns: auto 1fr; } .dl-btn { grid-column: 1 / -1; justify-content: center; } .dl-rewards { grid-template-columns: 1fr 1fr; } }
+
+/* the logo sizes (the app sizes bare svgs small) */
+.dl-logo svg.dl-clyde { width: 48px; height: 37px; }
+.dlx-orb.d svg.dl-clyde { width: 42px; height: 32px; }
+.dlx-hero svg.dl-clyde { width: 64px; height: 49px; }
+.dl-btn svg.dl-clyde { width: 22px; height: 17px; }
+.dlx-wear.btn { background: linear-gradient(135deg, #6b77ff, var(--dc) 55%, #4752c4); color: #fff; border: 0; box-shadow: 0 10px 26px -8px rgba(88, 101, 242, 0.95); }
+.dlx-wear.btn:hover { filter: brightness(1.1); }

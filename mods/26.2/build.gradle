@@ -1,0 +1,94 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+base { archivesName = project.archives_base_name }
+
+dependencies {
+    // Simple Voice Chat plugin API, only to compile against (Simple Voice Chat brings it at runtime)
+    compileOnly files("${rootDir}/../libs/voicechat-api-compile.jar")
+    // 26.1 ships without obfuscation: no mappings, no remapping
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+}
+
+loom {
+    runs {
+        client {
+            vmArg "-Dslimeclient.audit=true"
+            if (project.hasProperty('uitest')) vmArg "-Dslimeclient.uitest=true"
+            if (project.hasProperty('mixtest')) vmArg "-Dslimeclient.mixtest=true"
+            if (project.hasProperty('picktest')) { vmArg "-Dslimeclient.picktest=true"; programArgs "--width", "1600", "--height", "900" }
+            if (project.hasProperty('presettest')) { vmArg "-Dslimeclient.presettest=true"; programArgs "--width", "1600", "--height", "900" }
+            if (project.hasProperty('phototest')) { vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.phototest=true"; programArgs "--width", "1600", "--height", "900" }
+            if (project.hasProperty('replaytest')) { vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.replaytest=true"; programArgs "--width", "1600", "--height", "900" }
+            if (project.hasProperty('toolstest')) { vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.toolstest=true"; programArgs "--width", "1600", "--height", "900" }
+        if (project.hasProperty('sorttest')) { vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.sorttest=true"; programArgs "--width", "1600", "--height", "900" }
+            if (project.hasProperty('droptest')) { vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.droptest=true"; programArgs "--width", "1600", "--height", "900" }
+            if (project.hasProperty('fxtest')) { vmArg "-Dslimeclient.fxtest=true"; programArgs "--width", "1600", "--height", "900" }
+            if (project.hasProperty('setuptest')) { vmArg "-Dslimeclient.setuptest=true"; programArgs "--width", "1600", "--height", "900" }
+            if (project.hasProperty('hometest')) { vmArg "-Dslimeclient.hometest=true"; vmArg "-Dslimeclient.devunlock=true"; programArgs "--width", "1600", "--height", "900" }
+            if (project.hasProperty('dragtest')) { vmArg "-Dslimeclient.dragtest=true"; vmArg "-Dslimeclient.devunlock=true"; programArgs "--width", "1600", "--height", "900" }
+            if (project.hasProperty('sceneground')) vmArg "-Dslimeclient.sceneground=true"
+            if (project.hasProperty('scenes')) vmArg "-Dslimeclient.scenes=${project.property('scenes')}"
+            if (project.hasProperty('scenetest')) { vmArg "-Dslimeclient.scenetest=true"; programArgs "--width", "1920", "--height", "1080" }
+            if (project.hasProperty('benchtest')) { vmArg "-Dslimeclient.benchmark=${projectDir}/run/fps-test.json"; vmArg "-Dslimeclient.benchshot=true" }
+            if (project.hasProperty('emotetest')) { vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.emotetest=true"; programArgs "--width", "1600", "--height", "900" }
+            if (project.hasProperty('dueltest')) { vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.dueltest=true"; programArgs "--width", "1600", "--height", "900" }
+if (project.hasProperty('fixtest')) { vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.fixtest=true" }
+            if (project.hasProperty('menutest')) { vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.menutest=true"; programArgs "--width", "1280", "--height", "720" }
+            if (project.hasProperty('blurtest')) { vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.blurtest=true"; programArgs "--width", "1280", "--height", "720" }
+            if (project.hasProperty('modtest')) { vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.modtest=true" }
+            if (project.hasProperty('packtest')) { vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.packtest=true" }
+            if (project.hasProperty('previewtest')) { vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.modtest=true"; vmArg "-Dslimeclient.previewtest=true" }
+            if (project.hasProperty('capetest')) { vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.packtest=true"; vmArg "-Dslimeclient.capetest=true" }
+            if (project.hasProperty('wingtest')) { vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.packtest=true"; vmArg "-Dslimeclient.capetest=true"; vmArg "-Dslimeclient.wingtest=true" }
+            if (project.hasProperty('auratest')) { vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.packtest=true"; vmArg "-Dslimeclient.capetest=true"; vmArg "-Dslimeclient.auratest=true" }
+            if (project.hasProperty('set2test')) { vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.packtest=true"; vmArg "-Dslimeclient.set2test=true" }
+            if (project.hasProperty('apexset')) vmArg "-Dslimeclient.apexset=" + project.property('apexset')
+            if (project.hasProperty('apextest')) { vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.packtest=true"; vmArg "-Dslimeclient.apextest=true"; programArgs "--width", "1600", "--height", "900" }
+            if (project.hasProperty('toasttest')) { vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.packtest=true"; vmArg "-Dslimeclient.toasttest=true"; programArgs "--width", "1600", "--height", "900" }
+            if (project.hasProperty('wiretest')) { vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.packtest=true"; vmArg "-Dslimeclient.wiretest=true"; vmArg "-Dslimeclient.wirejars=" + (project.findProperty('wirejars') ?: ''); programArgs "--width", "1600", "--height", "900" }
+            if (project.hasProperty('guitest')) { vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.packtest=true"; vmArg "-Dslimeclient.guitest=true"; programArgs "--width", "1600", "--height", "900" }
+            if (project.hasProperty('funtest')) { vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.packtest=true"; vmArg "-Dslimeclient.funtest=true"; programArgs "--width", "1600", "--height", "900" }
+            if (project.hasProperty('chosentest')) { vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.packtest=true"; vmArg "-Dslimeclient.chosentest=true" }
+            if (project.hasProperty('worldtest')) { vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.worldtest=true" }
+            if (project.hasProperty('gamestest')) { vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.gamestest=true" }
+            if (project.hasProperty('deathtest')) { vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.deathtest=true" }
+            // 2.35: -Pclantest -Pslimeapi=http://127.0.0.1:8897 -Pslimetoken=<dev token> â€“ the clan screen, chat lines in MC chat
+            if (project.hasProperty('clantest')) {
+                vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.clantest=true"; programArgs "--width", "1600", "--height", "900"
+                vmArg "-Dslimeclient.api=${project.findProperty('slimeapi')}"; vmArg "-Dslimeclient.token=${project.findProperty('slimetoken')}"
+            }
+            // 2.18: -Prewardstest -Pslimeapi=http://127.0.0.1:8798 -Pslimetoken=<dev token> (a SLIME_DEV server)
+            if (project.hasProperty('rewardstest')) {
+                vmArg "-Dslimeclient.uitest=true"; vmArg "-Dslimeclient.rewardstest=true"
+                vmArg "-Dslimeclient.api=${project.findProperty('slimeapi')}"; vmArg "-Dslimeclient.token=${project.findProperty('slimetoken')}"
+                vmArg "-Dslimeclient.clips=${project.findProperty('slimeclips') ?: 'clips'}"
+            }
+        }
+    }
+}
+
+processResources {
+    def version = project.version
+    inputs.property "version", version
+    filesMatching("fabric.mod.json") { expand "version": version }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+    it.options.compilerArgs += ['-Xmaxerrs', '3000']
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+// 2.27: Forge / NeoForge jars
+ext.mcRange = '[26.2]'
+apply from: '../loaders.gradle'
+

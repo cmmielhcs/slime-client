@@ -1,0 +1,663 @@
+{
+ "modules": [
+  {
+   "name": "Afterimages",
+   "desc": "Ghostly copies of your skin trail behind you as you move.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Armor Status",
+   "desc": "Shows your armor and held item with durability.",
+   "cat": "HUD",
+   "on": false
+  },
+  {
+   "name": "Aspect Ratio",
+   "desc": "Renders the world in another aspect ratio, stretched to your window (like a stretched resolution).",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Better Armor Bar",
+   "desc": "Minecraft's armor bar, each point coloured like the piece it comes from, with a shimmer for enchanted ones.",
+   "cat": "HUD",
+   "on": false
+  },
+  {
+   "name": "Better Grass",
+   "desc": "Grass blocks are green on their sides too, so hills look smooth and full.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Better Hearts",
+   "desc": "Minecraft's hearts in a single row: each extra 20 health colours them anew instead of stacking rows.",
+   "cat": "HUD",
+   "on": false
+  },
+  {
+   "name": "Block Outline",
+   "desc": "Colors the outline of the block you are looking at.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Boss Bar",
+   "desc": "Move the boss bar anywhere in the HUD editor, change its size, or hide it completely.",
+   "cat": "HUD",
+   "on": false
+  },
+  {
+   "name": "Bow Charge",
+   "desc": "A ring at your crosshair fills up while you draw a bow, crossbow or trident – and flashes when the shot is at full power.",
+   "cat": "Player",
+   "on": false
+  },
+  {
+   "name": "Chat",
+   "desc": "Drag the chat anywhere in the HUD editor, highlight messages with your words and hide messages you never want to see.",
+   "cat": "HUD",
+   "on": false
+  },
+  {
+   "name": "Chat Macros",
+   "desc": "Send a message or run a command with one key. Bind Macro 1–6 in Minecraft's Controls.",
+   "cat": "Player",
+   "on": false
+  },
+  {
+   "name": "Chunk Borders",
+   "desc": "Glowing lines around the chunk you are standing in, with the chunks around it.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Clear Weather",
+   "desc": "Hides rain, snow and thunderstorms on your screen.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Client Theme",
+   "desc": "Colours of the Slime menus and HUD, and the soft sound when the menu opens.",
+   "cat": "Render",
+   "on": true
+  },
+  {
+   "name": "Clips",
+   "desc": "Records the last seconds in the background. Press the Save Clip key (default F8, change it in Options → Controls) and they are saved – watch and export them in the launcher's Clips page. Up to 100 FPS, with the game's sound (Windows 10 and newer) and – with Simple Voice Chat – the voice chat, your microphone included.",
+   "cat": "Player",
+   "on": false
+  },
+  {
+   "name": "Clock",
+   "desc": "Shows your local time.",
+   "cat": "HUD",
+   "on": false
+  },
+  {
+   "name": "Combo Counter",
+   "desc": "Counts hits in a row without getting hit back.",
+   "cat": "HUD",
+   "on": false
+  },
+  {
+   "name": "Coordinates",
+   "desc": "Shows your position and the direction you are facing.",
+   "cat": "HUD",
+   "on": false
+  },
+  {
+   "name": "Cosmetic Colors",
+   "desc": "Give your cape, wings, shield, bandana, pet and aura a colour of your own. Other Slime players see it too.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Cosmetic Visibility",
+   "desc": "Choose whose cosmetics you see (everyone, only friends, nobody) and hide single kinds, like only wings.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "CPS",
+   "desc": "Shows your left and right clicks per second.",
+   "cat": "HUD",
+   "on": true
+  },
+  {
+   "name": "Custom Crosshair",
+   "desc": "A clean, configurable crosshair.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Custom Skies",
+   "desc": "Replaces the overworld sky with one of many animated skies. No shader pack needed.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Direction",
+   "desc": "A compass strip showing where you are heading.",
+   "cat": "HUD",
+   "on": false
+  },
+  {
+   "name": "Drop Protection",
+   "desc": "The items you pick can't be dropped by accident – pressing Q on them in your hotbar does nothing.",
+   "cat": "Player",
+   "on": false
+  },
+  {
+   "name": "Durability Alert",
+   "desc": "Warns you with a blinking card and a sound before your armour, elytra or weapon breaks.",
+   "cat": "Player",
+   "on": false
+  },
+  {
+   "name": "Emotes",
+   "desc": "Dance and show off. Press B, pick an emote, and walk to stop. Other Slime Client players see it too.",
+   "cat": "Player",
+   "on": true
+  },
+  {
+   "name": "Far Render",
+   "desc": "See hundreds of chunks far with little FPS cost (needs Far Render on in the launcher's settings, which installs Distant Horizons).",
+   "cat": "Render",
+   "on": true
+  },
+  {
+   "name": "FPS",
+   "desc": "Shows your current frames per second.",
+   "cat": "HUD",
+   "on": true
+  },
+  {
+   "name": "Freelook",
+   "desc": "Hold Left Alt to look around your player without turning.",
+   "cat": "Player",
+   "on": true
+  },
+  {
+   "name": "Fullbright",
+   "desc": "See clearly in caves and at night without torches.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Hide Armor",
+   "desc": "Makes chosen armor pieces invisible – on you only, or on every player.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Hit Color",
+   "desc": "Changes the red flash on hit players to any colour, or turns it off.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Hit Sound",
+   "desc": "Plays a sound of your choice whenever you hit something.",
+   "cat": "Player",
+   "on": false
+  },
+  {
+   "name": "Hitboxes",
+   "desc": "Customize the hitboxes (F3 + B): box colour, the eye-height line and the look arrow.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Hotbar Lock",
+   "desc": "Lock hotbar slots: what's in them can't be dropped, moved, shift-clicked or swapped by accident. Lock the slot you hold with the Hotbar Lock key (Controls), or pick slots here.",
+   "cat": "Player",
+   "on": false
+  },
+  {
+   "name": "Inventory HUD",
+   "desc": "Shows what is in your inventory on screen, without opening it.",
+   "cat": "HUD",
+   "on": false
+  },
+  {
+   "name": "Item Highlight",
+   "desc": "Makes the dropped items you pick bigger and outlines them, so you spot them from far away – and makes them glow in your inventory.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Item Physics",
+   "desc": "Dropped items lie flat on the ground and tumble while falling.",
+   "cat": "Render",
+   "on": true
+  },
+  {
+   "name": "Keystrokes",
+   "desc": "Shows WASD, mouse buttons and space as you press them.",
+   "cat": "HUD",
+   "on": true
+  },
+  {
+   "name": "Kill Feed",
+   "desc": "Shows who killed whom in a list in the corner, from the death messages.",
+   "cat": "HUD",
+   "on": false
+  },
+  {
+   "name": "Light Level",
+   "desc": "Marks every block where monsters can spawn (block light 0), so you know where to put torches.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Low Fire",
+   "desc": "Lowers the fire overlay so you can see while burning.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Low Shield",
+   "desc": "Makes the shield in your hand smaller and lower, so it covers less of the screen.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Memory",
+   "desc": "Shows how much RAM Minecraft is using.",
+   "cat": "HUD",
+   "on": false
+  },
+  {
+   "name": "Minigames",
+   "desc": "Ten games to play while you wait, alone, against the computer or with your Slime friends. Open them from the sidebar of this menu.",
+   "cat": "Player",
+   "on": true
+  },
+  {
+   "name": "Minimap",
+   "desc": "A map of the land around you: flat like a classic minimap, or 3D – tilted, with the land you have not explored under clouds. M opens the big map.",
+   "cat": "HUD",
+   "on": false
+  },
+  {
+   "name": "Mob Health",
+   "desc": "Shows the health of the mob you look at. Works in singleplayer and on servers that allow it.",
+   "cat": "HUD",
+   "on": false
+  },
+  {
+   "name": "Motion Blur",
+   "desc": "Blur when you turn and move. Clean smears the picture along the motion and stays sharp when you stand still; Speed adds a zoom blur when you go fast; Classic leaves soft trails of the last frames.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Mount Opacity",
+   "desc": "Makes the horse, pig or camel you ride see-through, so you can see past it.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "No Hurt Cam",
+   "desc": "Removes the camera shake when you take damage.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Pack Mixer",
+   "desc": "Build your own resource pack: pick every item's texture from any of your packs. Opens the editor (also in the Slime menu's sidebar).",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Party HUD",
+   "desc": "Shows your party on screen: who is in it, where they play and when the leader warps everyone to a server.",
+   "cat": "HUD",
+   "on": true
+  },
+  {
+   "name": "Ping",
+   "desc": "Shows your latency to the server.",
+   "cat": "HUD",
+   "on": false
+  },
+  {
+   "name": "Potion Effects",
+   "desc": "Lists your active effects with icons and remaining time.",
+   "cat": "HUD",
+   "on": false
+  },
+  {
+   "name": "PvP Bot",
+   "desc": "Spawns a bot with your skin that only you can see. It takes hits like a player, can hold up a shield or walk to you, to practise PvP on.",
+   "cat": "Player",
+   "on": false
+  },
+  {
+   "name": "Reach Display",
+   "desc": "Shows the distance of your last hit.",
+   "cat": "HUD",
+   "on": false
+  },
+  {
+   "name": "Replay",
+   "desc": "F7 records everything like the Replay Mod, K sets a marker, J opens your replays – watch them with a free camera, through a player's eyes, from above or along a camera path.",
+   "cat": "HUD",
+   "on": true
+  },
+  {
+   "name": "Resource Tracker",
+   "desc": "Set a goal like 64 diamonds – the HUD shows your progress, the speed and how long it still takes.",
+   "cat": "HUD",
+   "on": false
+  },
+  {
+   "name": "Saturation",
+   "desc": "Makes the world's colours more vivid – or greyer.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Scoreboard",
+   "desc": "Move and scale the sidebar scoreboard, hide its red numbers and pick its background.",
+   "cat": "HUD",
+   "on": false
+  },
+  {
+   "name": "Server Address",
+   "desc": "Shows the server you are playing on.",
+   "cat": "HUD",
+   "on": false
+  },
+  {
+   "name": "Session Timer",
+   "desc": "How long you have been playing since you joined, with your kills and deaths.",
+   "cat": "HUD",
+   "on": false
+  },
+  {
+   "name": "Shop Timer",
+   "desc": "A countdown to the next Item Shop; when it changes you get a toast, and another one if an item from your wishlist is in it.",
+   "cat": "HUD",
+   "on": false
+  },
+  {
+   "name": "Show Own Nametag",
+   "desc": "See your own nametag in third person (F5).",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Shulker Preview",
+   "desc": "Shows what is inside shulker boxes when you hover over them.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Slime Main Menu",
+   "desc": "Replaces the title screen with the animated Slime Client menu. Pick its background – Interactive ones that move to your music and your own photo come with Slime+.",
+   "cat": "Render",
+   "on": true
+  },
+  {
+   "name": "Slime Nametags",
+   "desc": "Shows the Slime logo and clan tags next to players who use Slime Client.",
+   "cat": "Render",
+   "on": true
+  },
+  {
+   "name": "Smart Sort",
+   "desc": "Sorts chests and your inventory with one click (or R) – valuables first, same items together, your hotbar layout kept.",
+   "cat": "Player",
+   "on": true
+  },
+  {
+   "name": "Song On Nametag",
+   "desc": "Slime+ · shows the song you play on Spotify above or below your nametag, in your own colours, animation and letters – for every Slime player.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Speed",
+   "desc": "Shows how fast you are moving in blocks per second.",
+   "cat": "HUD",
+   "on": false
+  },
+  {
+   "name": "Split Chat",
+   "desc": "A second chat window you can drag anywhere, for messages with your words and private messages.",
+   "cat": "HUD",
+   "on": false
+  },
+  {
+   "name": "Spotify Lyrics",
+   "desc": "Shows the lyrics of the song playing in Spotify, in sync: big in the sky, floating in the world, above your head or on the HUD.",
+   "cat": "HUD",
+   "on": false
+  },
+  {
+   "name": "Streamer Mode",
+   "desc": "Hides the server address, your coordinates and private messages while you stream or record.",
+   "cat": "Player",
+   "on": false
+  },
+  {
+   "name": "Target",
+   "desc": "Marks the living thing you look at or hit: a glowing outline, crystals orbiting it and a ring at its feet.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Time Changer",
+   "desc": "Choose your own time of day (only for you).",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "TnT Timer",
+   "desc": "Shows above every lit TNT how many seconds are left until it explodes.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Toggle Sprint",
+   "desc": "Always sprint while moving forward.",
+   "cat": "Player",
+   "on": false
+  },
+  {
+   "name": "Totem Particles",
+   "desc": "Choose the particles (and their colour) when a totem of undying saves someone.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "View Model",
+   "desc": "Move, turn and resize the items in your main hand and off hand.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Waypoints",
+   "desc": "Mark places with the Add Waypoint key (N), see them through walls with a beam and the distance, share them with a friend or your party (U opens the list). Your last death gets one too.",
+   "cat": "Render",
+   "on": true
+  },
+  {
+   "name": "World Changer",
+   "desc": "Changes how your world looks: wet ground that mirrors everything standing on it.",
+   "cat": "Render",
+   "on": false
+  },
+  {
+   "name": "Zoom",
+   "desc": "Hold C to zoom in. Scroll while zooming to change the level.",
+   "cat": "Render",
+   "on": true
+  }
+ ],
+ "presets": [
+  {
+   "id": "default",
+   "name": "Default",
+   "desc": "Slime Client as it comes – the modules of the very first start",
+   "on": [],
+   "off": []
+  },
+  {
+   "id": "chill",
+   "name": "Chill Singleplayer",
+   "desc": "Minimap, waypoints and comfy helpers for your own worlds",
+   "on": [
+    "Minimap",
+    "Coordinates",
+    "Direction",
+    "Clock",
+    "Waypoints",
+    "Shulker Preview",
+    "Item Physics",
+    "Smart Sort",
+    "Resource Tracker",
+    "Session Timer",
+    "Freelook",
+    "Zoom",
+    "Mob Health"
+   ],
+   "off": [
+    "Keystrokes",
+    "CPS",
+    "Reach Display",
+    "Combo Counter",
+    "Hit Sound"
+   ]
+  },
+  {
+   "id": "pvp",
+   "name": "PvP",
+   "desc": "Keystrokes, CPS, reach, combo and clean visuals for fights",
+   "on": [
+    "Keystrokes",
+    "CPS",
+    "FPS",
+    "Ping",
+    "Armor Status",
+    "Potion Effects",
+    "Reach Display",
+    "Combo Counter",
+    "Hit Color",
+    "Hit Sound",
+    "Low Fire",
+    "Low Shield",
+    "No Hurt Cam",
+    "Toggle Sprint",
+    "Target",
+    "Totem Particles",
+    "Custom Crosshair",
+    "Better Hearts",
+    "Better Armor Bar"
+   ],
+   "off": [
+    "Item Physics",
+    "Motion Blur",
+    "Afterimages",
+    "Minimap",
+    "Spotify Lyrics",
+    "Clock"
+   ]
+  },
+  {
+   "id": "bedwars",
+   "name": "Bedwars",
+   "desc": "PvP setup plus inventory, armor and TNT timer",
+   "on": [
+    "Keystrokes",
+    "CPS",
+    "FPS",
+    "Ping",
+    "Armor Status",
+    "Potion Effects",
+    "Inventory HUD",
+    "TnT Timer",
+    "Hit Color",
+    "Low Fire",
+    "No Hurt Cam",
+    "Toggle Sprint",
+    "Target",
+    "Custom Crosshair",
+    "Server Address"
+   ],
+   "off": [
+    "Item Physics",
+    "Motion Blur",
+    "Afterimages",
+    "Minimap",
+    "Spotify Lyrics"
+   ]
+  },
+  {
+   "id": "skyblock",
+   "name": "Hypixel Skyblock",
+   "desc": "Scoreboard, inventory, item highlight and quality of life",
+   "on": [
+    "Scoreboard",
+    "FPS",
+    "Ping",
+    "Potion Effects",
+    "Inventory HUD",
+    "Item Highlight",
+    "Shulker Preview",
+    "Toggle Sprint",
+    "Freelook",
+    "Zoom",
+    "Session Timer",
+    "Server Address",
+    "Clear Weather"
+   ],
+   "off": [
+    "Minimap",
+    "Hit Sound",
+    "Combo Counter",
+    "Reach Display"
+   ]
+  },
+  {
+   "id": "fps",
+   "name": "FPS Boost",
+   "desc": "Heavy effects off, only what helps – for slower PCs",
+   "on": [
+    "FPS",
+    "Memory",
+    "Low Fire",
+    "Clear Weather"
+   ],
+   "off": [
+    "Motion Blur",
+    "Afterimages",
+    "Item Physics",
+    "Totem Particles",
+    "Far Render",
+    "Minimap",
+    "Custom Skies",
+    "Spotify Lyrics"
+   ]
+  },
+  {
+   "id": "stream",
+   "name": "Streaming",
+   "desc": "Streamer Mode hides your info, clips and keystrokes for viewers",
+   "on": [
+    "Streamer Mode",
+    "Clips",
+    "Keystrokes",
+    "CPS",
+    "FPS",
+    "Session Timer",
+    "Song On Nametag"
+   ],
+   "off": []
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+/* Slime Client – 2.26: the seasonal launcher's decorations (seasonal.js). They never take clicks. */
+.season-layer { position: fixed; inset: 0; z-index: 70; pointer-events: none; overflow: hidden; }
+.season-layer * { pointer-events: none; }
+.season-layer svg { stroke: none; overflow: visible; }
+.season-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+.season-pill { position: fixed; top: 7px; left: 50%; transform: translateX(-50%); z-index: 71; pointer-events: none; display: flex; align-items: center; gap: 7px;
+  padding: 4px 12px 4px 9px; border-radius: 99px; background: color-mix(in srgb, var(--s1) 18%, #000000aa); border: 1px solid color-mix(in srgb, var(--s1) 55%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--s1) 35%, transparent); animation: seasonPill .6s cubic-bezier(.2, 1.4, .4, 1) both; }
+.season-pill span { font-size: 14px; line-height: 1; }
+.season-pill b { font: 800 12px/1 var(--display, Outfit, sans-serif); letter-spacing: .6px; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@keyframes seasonPill { from { opacity: 0; transform: translate(-50%, -12px) scale(.8); } }
+
+/* -------- Christmas: lights, a snow bank, a little tree */
+.sl-wire { position: absolute; left: 0; right: 0; top: 24px; width: 100%; height: 40px; }
+.sl-wire path { fill: none; stroke: #1b2a20; stroke-width: 2.2; }
+.season-layer .bulb { position: absolute; width: 9px; height: 13px; margin-left: -4.5px; border-radius: 50% 50% 45% 45%; animation: bulb 1.4s ease-in-out infinite; }
+.season-layer .bulb::before { content: ''; position: absolute; left: 2px; top: -3px; width: 5px; height: 4px; border-radius: 1px; background: #2c3a30; }
+.season-layer .bulb.b0 { background: #FF4A5A; --g: #FF4A5A; }
+.season-layer .bulb.b1 { background: #33D17A; --g: #33D17A; }
+.season-layer .bulb.b2 { background: #FFD34D; --g: #FFD34D; }
+.season-layer .bulb.b3 { background: #4DB8FF; --g: #4DB8FF; }
+@keyframes bulb { 0%, 100% { box-shadow: 0 0 4px var(--g), 0 0 12px var(--g); filter: brightness(1.2); } 50% { box-shadow: none; filter: brightness(.55); } }
+.sl-snowbank { position: absolute; left: 0; right: 0; bottom: -14px; height: 34px; background: radial-gradient(ellipse 60px 24px at 10% 100%, #fff 60%, transparent 62%),
+  radial-gradient(ellipse 90px 28px at 32% 100%, #f2f7ff 60%, transparent 62%), radial-gradient(ellipse 70px 22px at 58% 100%, #fff 60%, transparent 62%),
+  radial-gradient(ellipse 110px 30px at 84% 100%, #f2f7ff 60%, transparent 62%); opacity: .9; filter: drop-shadow(0 -2px 6px #ffffff55); }
+.sl-tree { position: absolute; right: 26px; bottom: 10px; filter: drop-shadow(0 4px 10px #000a); }
+.sl-tree svg { width: 70px; height: 96px; }
+.pumpkin { flex: none; }
+.pumpkin.p0 { width: 70px !important; height: 70px !important; }
+.pumpkin.p1 { width: 46px !important; height: 46px !important; }
+.sl-pretzel svg { width: 84px; height: 67px; }
+.sl-eggs .egg { height: auto; }
+.sl-wire, .sl-web { max-width: none; }
+.sl-tree .star { animation: star 2s ease-in-out infinite; transform-origin: 40px 6px; }
+.sl-tree .orn circle { animation: bulb 1.8s ease-in-out infinite; --g: #fff8; }
+.sl-tree .orn circle:nth-child(2n) { animation-delay: .6s; }
+@keyframes star { 50% { filter: drop-shadow(0 0 6px #FFD34D); transform: scale(1.15); } }
+
+/* -------- Halloween: a web, a spider, fog, pumpkins */
+.sl-web { position: absolute; right: 0; top: 30px; width: 190px; height: 190px; opacity: .5; }
+.sl-web line, .sl-web path { stroke: #d9d2e8; stroke-width: 1.1; fill: none; }
+.sl-spider { position: absolute; right: 120px; top: 30px; display: flex; flex-direction: column; align-items: center; animation: spider 6s ease-in-out infinite; }
+.sl-spider i { width: 1px; height: 90px; background: #d9d2e8aa; }
+.sl-spider svg { width: 34px; height: 26px; margin-top: -4px; }
+@keyframes spider { 0%, 100% { transform: translateY(-40px); } 45%, 60% { transform: translateY(20px); } }
+.sl-fog { position: absolute; left: -10%; right: -10%; bottom: -20px; height: 140px; background: radial-gradient(ellipse at 20% 100%, #9B5CFF33, transparent 60%),
+  radial-gradient(ellipse at 70% 100%, #b6ff3a1a, transparent 55%), linear-gradient(transparent, #1a102855); filter: blur(10px); animation: fog 14s ease-in-out infinite alternate; }
+@keyframes fog { to { transform: translateX(6%); } }
+.sl-pumpkins { position: absolute; left: 92px; bottom: 6px; display: flex; align-items: flex-end; gap: 2px; filter: drop-shadow(0 4px 8px #000c); }
+.pumpkin .glow { animation: pumpkin 2.4s ease-in-out infinite; }
+.pumpkin.p1 .glow { animation-delay: .8s; }
+@keyframes pumpkin { 0%, 100% { filter: drop-shadow(0 0 3px #FFB020); opacity: 1; } 40% { opacity: .75; } 45% { opacity: 1; } 70% { filter: drop-shadow(0 0 8px #FFB020); } }
+
+/* -------- Easter / Oktoberfest: bunting */
+.sl-bunting { position: absolute; left: 0; right: 0; top: 30px; display: flex; justify-content: space-between; padding: 0 6px; }
+.sl-bunting::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: #ffffff55; }
+.sl-bunting i { width: 26px; height: 30px; background: var(--fc); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top center; animation: flag 3s ease-in-out infinite; opacity: .92; }
+.sl-bunting.rauten i { width: 30px; height: 26px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: linear-gradient(135deg, var(--fc) 50%, color-mix(in srgb, var(--fc) 80%, #000) 50%); }
+@keyframes flag { 50% { transform: rotate(4deg); } }
+.sl-grass { position: absolute; left: 0; right: 0; bottom: -6px; height: 30px; background: repeating-linear-gradient(100deg, #5cc96a 0 3px, transparent 3px 7px), repeating-linear-gradient(80deg, #3fae55 0 3px, transparent 3px 9px);
+  -webkit-mask: linear-gradient(transparent, #000 60%); mask: linear-gradient(transparent, #000 60%); opacity: .55; }
+.sl-eggs { position: absolute; right: 24px; bottom: 6px; display: flex; align-items: flex-end; gap: 4px; filter: drop-shadow(0 4px 8px #000a); }
+.sl-eggs .egg { width: 30px; height: 38px; animation: egg 2.8s ease-in-out infinite; transform-origin: 50% 100%; }
+.sl-eggs .e1 { width: 38px; height: 48px; animation-delay: .4s; }
+.sl-eggs .e2 { width: 26px; height: 33px; animation-delay: .9s; }
+.sl-eggs .e3 { width: 34px; height: 43px; animation-delay: 1.3s; }
+@keyframes egg { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg) translateY(-3px); } }
+.sl-pretzel { position: absolute; right: 26px; bottom: 14px; filter: drop-shadow(0 4px 10px #000b); animation: egg 3.4s ease-in-out infinite; }
+
+/* -------- New Year */
+.sl-year { position: absolute; right: 34px; bottom: 18px; font: 900 96px/1 var(--display, Outfit, sans-serif); letter-spacing: -3px; color: transparent;
+  background: linear-gradient(90deg, var(--s1), var(--s2), var(--s3), var(--s1)); background-size: 300% 100%; -webkit-background-clip: text; opacity: .22; animation: year 6s linear infinite; }
+@keyframes year { to { background-position: -300% 0; } }
+.sl-glowline { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--s1), var(--s2), var(--s1), transparent); opacity: .7; animation: year 4s linear infinite; background-size: 300% 100%; }
+
+/* the launcher's own green highlights take the holiday colours */
+html[data-season] .wordmark span, html[data-season] .hero-title span { background-image: linear-gradient(90deg, var(--s1), var(--s3), var(--s2), var(--s1)); }
+html[data-season] .play-btn { background: linear-gradient(135deg, color-mix(in srgb, var(--s1) 55%, #fff), var(--s1) 45%, var(--accent-2)); }
+
+/* the switch in Settings → Colors */
+.season-row { margin-top: 14px; padding-top: 12px; border-top: 1px solid #ffffff10; }
+
+@media (prefers-reduced-motion: reduce) {
+  .season-layer *, .season-pill { animation: none !important; }
+}
