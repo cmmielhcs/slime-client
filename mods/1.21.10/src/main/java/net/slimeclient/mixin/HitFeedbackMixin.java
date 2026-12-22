@@ -9,16 +9,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Custom Crosshair: remembers what you swung at, for its hit feedback. Hits on the PvP Bot stay in your game. */
+/** Custom Crosshair: remembers what you swung at, for its hit feedback. */
 @Mixin(MultiPlayerGameMode.class)
 public class HitFeedbackMixin {
-    @Inject(method = "attack", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "attack", at = @At("HEAD"))
     private void slime$attack(Player player, Entity target, CallbackInfo ci) {
         ModuleManager.CROSSHAIR.attacked(target);
-        // the bot only exists here, the server must not hear of it
-        if (target instanceof net.slimeclient.bot.PracticeBot bot) {
-            bot.hit(player);
-            ci.cancel();
-        }
     }
 }

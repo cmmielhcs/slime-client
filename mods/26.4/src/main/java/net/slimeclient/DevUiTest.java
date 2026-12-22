@@ -125,6 +125,10 @@ final class DevUiTest {
             DevReplayTest.tick(mc, world);
             return;
         }
+        if (DevPlaceTest.ON) {
+            DevPlaceTest.tick(mc, world);
+            return;
+        }
         if (DevShieldStatusTest.ON) {
             DevShieldStatusTest.tick(mc, world);
             return;

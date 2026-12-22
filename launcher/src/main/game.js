@@ -1013,7 +1013,7 @@ function quickPlayFor(versionId, address) {
   return { type: modern ? 'multiplayer' : 'legacy', identifier };
 }
 
-async function launch(auth, { onProgress, onLog, onExit, onCrashCheck, slimeArgs, join, onConflicts, benchmark }) {
+async function launch(auth, { onProgress, onLog, onExit, onCrashCheck, slimeArgs, join, onConflicts, benchmark, hideout, friendWorld }) {
   if (running) throw new Error('Minecraft is already running.');
   const s = store.load();
   // a modpack (its own folder, version and loader) or a plain version
@@ -1119,6 +1119,9 @@ async function launch(auth, { onProgress, onLog, onExit, onCrashCheck, slimeArgs
       ...(require('./edition').offline ? ['-Dslimeclient.offline=true'] : []),
       // 2.25 FPS test: the mod runs it and writes the result here
       ...(benchmark ? [`-Dslimeclient.benchmark=${benchmark}`] : []),
+      // 2.43: straight into a Slime Hideout; whose world a joined friend's world is
+      ...(hideout ? [`-Dslimeclient.hideout=${hideout}`] : []),
+      ...(friendWorld ? [`-Dslimeclient.friendworld=${friendWorld}`] : []),
     ],
     overrides: { gameDirectory: paths.instance(key), detached: false, maxSockets: 16 },
     // joining a friend: straight onto their server

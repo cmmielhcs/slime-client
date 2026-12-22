@@ -34,6 +34,9 @@ public class SlimeClient {
     public static KeyMapping mapKey;
     public static KeyMapping clanKey;
     public static KeyMapping lockKey;
+    /** 2.43: decorations while in a hideout, party pings everywhere else. */
+    public static KeyMapping pingKey;
+    public static KeyMapping chestKey;
     public static KeyMapping clipKey, waypointKey, waypointsKey, photoKey, sortKey, replayKey, replaysKey, replayMarkerKey;
 
     private static boolean menuKeyWasDown;
@@ -87,6 +90,10 @@ public class SlimeClient {
                 "key.slimeclient.customemote", InputConstants.Type.KEYBOARD, InputConstants.KEY_H, CATEGORY));
         clanKey = net.slimeclient.platform.Platform.key(new KeyMapping(
                 "key.slimeclient.clan", InputConstants.Type.KEYBOARD, InputConstants.KEY_Y, CATEGORY));
+        pingKey = net.slimeclient.platform.Platform.key(new KeyMapping(
+                "key.slimeclient.ping", InputConstants.Type.KEYBOARD, InputConstants.KEY_G, CATEGORY));
+        chestKey = net.slimeclient.platform.Platform.key(new KeyMapping(
+                "key.slimeclient.chests", InputConstants.Type.KEYBOARD, InputConstants.KEY_O, CATEGORY));
         lockKey = net.slimeclient.platform.Platform.key(new KeyMapping(
                 "key.slimeclient.hotbarlock", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), CATEGORY));
 
@@ -117,6 +124,9 @@ public class SlimeClient {
 
         net.slimeclient.platform.Hooks.DISCONNECT.add(() -> SlimeNet.clearWorld());
         net.slimeclient.platform.Hooks.DISCONNECT.add(net.slimeclient.world.WorldMap::disconnect);
+        net.slimeclient.platform.Hooks.DISCONNECT.add(net.slimeclient.hideout.Hideout::disconnected);
+        net.slimeclient.platform.Hooks.DISCONNECT.add(net.slimeclient.world.ChestSearch::left);
+        net.slimeclient.hideout.HideoutDecos.register();
 
         net.slimeclient.platform.Hooks.END_TICK.add(client -> {
             applyDefaultsOnce(client);
@@ -175,6 +185,10 @@ public class SlimeClient {
                 if (net.slimeclient.util.McCompat.screen() == null)
                     net.slimeclient.util.McCompat.setScreen(new net.slimeclient.gui.WaypointsScreen(null, false));
             }
+            hideoutKeys(client); // 2.43
+            net.slimeclient.hideout.Hideout.tick(client);
+            net.slimeclient.net.PartyPings.tick(client);
+            net.slimeclient.world.ChestSearch.tick(client);
             ModuleManager.tick(client);
             SlimeNet.tick(client);
             net.slimeclient.cosmetic.ChatNames.refresh(client);
@@ -194,6 +208,7 @@ public class SlimeClient {
             net.slimeclient.world.WorldHost.tick(client);
             net.slimeclient.net.FriendWorlds.tick(client); net.slimeclient.net.GameNet.tick(client); net.slimeclient.net.UpdateNotice.tick(); net.slimeclient.net.SlimeExtras.tick(client);
             net.slimeclient.cosmetic.DeathFxRenderer.tick(client);
+            net.slimeclient.net.TournamentFeed.tick(); // 2.42
             reportActivity(client);
         });
 
@@ -201,7 +216,11 @@ public class SlimeClient {
             Minecraft mc = Minecraft.getInstance();
             if (mc.gui.hud.isHidden() || mc.gui.screen() instanceof HudEditorScreen) return;
             ModuleManager.renderHud(ctx, false);
+            net.slimeclient.gui.TournamentShow.draw(ctx, mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight()); // 2.42
             net.slimeclient.world.Waypoints.renderHud(ctx);
+            net.slimeclient.net.PartyPings.renderHud(ctx); // 2.43
+            net.slimeclient.world.ChestSearch.renderHud(ctx);
+            net.slimeclient.hideout.HideoutDecos.hud(ctx, mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight());
         });
 
         net.slimeclient.platform.Hooks.STOPPING.add(client -> {
@@ -217,10 +236,44 @@ public class SlimeClient {
         DevSetupTest.register(); // 2.38 dev: -Psetuptest
         DevFxTest.register(); // 2.38 dev: -Pfxtest
         if (Boolean.getBoolean("slimeclient.friendtest")) DevFriendTest.register();
+        DevHideoutTest.register(); // 2.43 dev: -Phideouttest
         if (Boolean.getBoolean("slimeclient.audit")) {
             org.spongepowered.asm.mixin.MixinEnvironment.getCurrentEnvironment().audit();
         }
         LOG.info("{} {} loaded – press Right Shift in-game to open the menu.", NAME, VERSION);
+    }
+
+    private static long pingDownAt;
+
+    /** G: tap = ping, hold = choose what kind (in a hideout: the decorations). O: Chest Search. */
+    private static void hideoutKeys(Minecraft client) {
+        boolean free = net.slimeclient.util.McCompat.screen() == null && client.player != null;
+        while (pingKey.consumeClick()) {
+            if (!free) continue;
+            if (net.slimeclient.hideout.Hideout.inside()) {
+                if (net.slimeclient.hideout.Hideout.edit) net.slimeclient.util.McCompat.setScreen(new net.slimeclient.gui.DecoScreen());
+                else net.slimeclient.util.McCompat.toast(3, "§aHideout", "You are visiting – only the owner can change things here.");
+                return;
+            }
+            if (pingDownAt == 0) pingDownAt = System.currentTimeMillis();
+        }
+        if (pingDownAt != 0) {
+            if (!free) pingDownAt = 0;
+            else if (!pingKey.isDown()) {
+                pingDownAt = 0;
+                net.slimeclient.net.PartyPings.ping(0);
+            } else if (System.currentTimeMillis() - pingDownAt > 220) {
+                pingDownAt = 0;
+                if (net.slimeclient.net.PartyPings.refused() != null) net.slimeclient.net.PartyPings.ping(0); // says why
+                else net.slimeclient.util.McCompat.setScreen(new net.slimeclient.gui.PingWheelScreen(InputConstants.getKey(pingKey.saveString()).getValue()));
+            }
+        }
+        while (chestKey.consumeClick()) {
+            if (!free || net.slimeclient.hideout.Hideout.inside()) continue;
+            if (!ModuleManager.CHEST_SEARCH.isEnabled()) net.slimeclient.util.McCompat.toast(3, "§eChest Search", "Chest Search is off (Slime menu, Modules).");
+            else if (net.slimeclient.world.ChestSearch.world() == null) net.slimeclient.util.McCompat.toast(3, "§eChest Search", "Only works in your own worlds and friends' worlds.");
+            else net.slimeclient.util.McCompat.setScreen(new net.slimeclient.gui.ChestSearchScreen());
+        }
     }
 
     private static java.lang.ref.WeakReference<net.minecraft.world.entity.Entity> lastHit = new java.lang.ref.WeakReference<>(null);

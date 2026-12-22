@@ -34,7 +34,7 @@ import static net.slimeclient.util.Render2D.*;
 
 /** The Right Shift menu: module browser, module settings and the cosmetics wardrobe. */
 public class ClickGuiScreen extends Screen {
-    private enum Page { MODULES, COSMETICS, NAMETAG, SKINS, FRIENDS, SKIES, EMOTES, PACKS, GAMES, SHOP, REWARDS, PARTY, CLAN, WAYPOINTS, PRESETS, WIRE, MORE, CHANGELOG }
+    private enum Page { MODULES, COSMETICS, NAMETAG, SKINS, FRIENDS, SKIES, EMOTES, PACKS, GAMES, SHOP, REWARDS, PARTY, CLAN, HIDEOUT, WAYPOINTS, PRESETS, WIRE, MORE, CHANGELOG }
 
     private record SideItem(String label, Module.Category category, Page page) {}
 
@@ -68,15 +68,16 @@ public class ClickGuiScreen extends Screen {
     private static int modCat = 0;
     /** the More page: everything that opens a screen of its own */
     private static final Page[] MORE_PAGES = net.slimeclient.platform.Platform.isFabric()
-            ? new Page[]{Page.CHANGELOG, Page.GAMES, Page.PARTY, Page.CLAN, Page.REWARDS, Page.SKINS, Page.PACKS, Page.WAYPOINTS, Page.PRESETS, Page.WIRE} : new Page[]{Page.CHANGELOG, Page.GAMES, Page.PARTY, Page.CLAN, Page.REWARDS, Page.SKINS, Page.PACKS, Page.WAYPOINTS, Page.PRESETS};
+            ? new Page[]{Page.CHANGELOG, Page.HIDEOUT, Page.GAMES, Page.PARTY, Page.CLAN, Page.REWARDS, Page.SKINS, Page.PACKS, Page.WAYPOINTS, Page.PRESETS, Page.WIRE} : new Page[]{Page.CHANGELOG, Page.HIDEOUT, Page.GAMES, Page.PARTY, Page.CLAN, Page.REWARDS, Page.SKINS, Page.PACKS, Page.WAYPOINTS, Page.PRESETS};
     private static final String[][] MORE_TEXT = {
             {"What's new", "The latest changes, simply explained"},
+            {"Slime Hideouts", "Your own small world to build in"},
             {"Minigames", "Play mini games with your friends"}, {"Party", "Team up and play together"}, {"Clan", "Clan chat and Clan Wars"},
             {"Rewards", "Your pass, goals and rewards"}, {"Skins", "Change and manage your skin"},
             {"Pack Mixer", "Mix your own resource pack"}, {"Waypoints", "Mark places and find them again"},
             {"Module Presets", "PvP, Skyblock, chill – or your own"},
             {"SlimeWire", "Add mods while you play"}};
-    private final Anim[] moreHover = {new Anim(0, 18), new Anim(0, 18), new Anim(0, 18), new Anim(0, 18), new Anim(0, 18), new Anim(0, 18), new Anim(0, 18), new Anim(0, 18), new Anim(0, 18), new Anim(0, 18), new Anim(0, 18)};
+    private final Anim[] moreHover = {new Anim(0, 18), new Anim(0, 18), new Anim(0, 18), new Anim(0, 18), new Anim(0, 18), new Anim(0, 18), new Anim(0, 18), new Anim(0, 18), new Anim(0, 18), new Anim(0, 18), new Anim(0, 18), new Anim(0, 18)};
     private static final java.util.Map<String, String> FIT = new java.util.HashMap<>();
     /** the More page shows the changelog */
     private boolean changelog;
@@ -380,6 +381,7 @@ public class ClickGuiScreen extends Screen {
         else if (p == Page.REWARDS) RewardsScreen.open(this);
         else if (p == Page.PARTY) PartyScreen.open(this);
         else if (p == Page.CLAN) ClanScreen.open(this);
+        else if (p == Page.HIDEOUT) HideoutScreen.open(this);
         else if (p == Page.WAYPOINTS) WaypointsScreen.open(this);
         else if (p == Page.WIRE) SlimeWireScreen.open(this);
         else if (p == Page.PRESETS) ModulePresetsScreen.open(this);
@@ -536,7 +538,7 @@ public class ClickGuiScreen extends Screen {
             text(ctx, MORE_TEXT[i][0], x + 20, yy + h / 2 - 9, textAlpha(TEXT, a), 1.05f, false);
             text(ctx, fit(MORE_TEXT[i][1], w - 44, 0.7f), x + 20, yy + h / 2 + 3, textAlpha(SUBTEXT, a), 0.7f, false);
             text(ctx, ">", x + w - 16 + k * 2, yy + h / 2 - 4, textAlpha(lerpColor(SUBTEXT, ACCENT, k), a), 1, false);
-            if (MORE_PAGES[i] == Page.CLAN) { // new: clan chat + Clan Wars (2.35)
+            if (MORE_PAGES[i] == Page.HIDEOUT) { // new in 2.43
                 float nw = 22, nx = x + 20 + net.slimeclient.games.Gfx.width(MORE_TEXT[i][0], 1.05f) + 6;
                 roundRect(ctx, nx, yy + h / 2 - 9, nw, 9, 4, alpha(ACCENT, a * 0.2f));
                 text(ctx, "NEW", nx + 4, yy + h / 2 - 7.5f, textAlpha(ACCENT, a), 0.55f, false);

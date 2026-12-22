@@ -13,6 +13,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class MouseMixin {
     @Inject(method = "onScroll", at = @At("HEAD"), cancellable = true)
     private void slime$zoomScroll(long window, double horizontal, double vertical, CallbackInfo ci) {
+        if (vertical != 0 && net.slimeclient.hideout.HideoutDecos.scroll(vertical)) {
+            ci.cancel();
+            return;
+        }
         if (vertical != 0 && ModuleManager.ZOOM.onScroll(vertical)) ci.cancel();
     }
 

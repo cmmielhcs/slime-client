@@ -585,6 +585,24 @@
     }
   };
 
+  // 2.42: a tournament podium – the steps rise, a drum roll, then the fanfare (place 1: with choir and fireworks)
+  const podium = (place) => (t) => {
+    const x = t + [0, 2.1, 1.7, 1.5][place];
+    [0.15, 0.48, 0.81].forEach((d, i) => { tone(t + d, 90 + i * 30, { gain: 0.2, to: 50, dur: 0.2, attack: 0.002 }); noise(t + d, { type: 'lowpass', freq: 900, q: 0.5, gain: 0.1, attack: 0.002, dur: 0.1 }); });
+    for (let d = 0.9; t + d < x - 0.05; d += 0.05) noise(t + d, { type: 'bandpass', freq: 320, q: 1.2, gain: 0.03 + 0.05 * d / (x - t), attack: 0.002, dur: 0.05 });
+    boom(x, [0, 0.9, 0.55, 0.4][place], 1.4);
+    if (place === 1) {
+      brass(x, 0, 0.18); brass(x + 0.2, 0, 0.12); brass(x + 0.36, 4, 0.18); brass(x + 0.56, 7, 0.24); brass(x + 0.86, 12, 1.9, 0.08);
+      choir(x + 0.86, [N(-12), N(0), N(4), N(7), N(12)], { gain: 0.045, attack: 0.1, dur: 2.4, release: 1.8 });
+      pad(x + 0.86, [N(-12), N(0), N(7), N(16)], 4, 0.035, 3200);
+      for (let i = 0; i < 8; i++) noise(x + 1.4 + i * 0.52, { type: 'lowpass', freq: 2400, to: 200, q: 0.4, gain: 0.08, attack: 0.002, dur: 0.6 });
+    } else if (place === 2) { brass(x, 0, 0.2); brass(x + 0.24, 4, 0.2); brass(x + 0.48, 7, 1.3, 0.07); pad(x + 0.48, [N(0), N(7), N(16)], 2.6, 0.03, 2800); }
+    else { brass(x, 0, 0.24); brass(x + 0.28, 5, 1.0, 0.06); }
+    bell(x + 0.02, N(24), 0.09, 2.6);
+    shimmer(x + 0.2, [0, 3.4, 2, 1.4][place], [0, 44, 24, 14][place], 2800, 0.026);
+  };
+  TRACKS.podium1 = podium(1); TRACKS.podium2 = podium(2); TRACKS.podium3 = podium(3);
+
   /** One-off sounds a show triggers itself (the Frost Dragon's ice): 'crack' (n = which hit) and 'shatter'. */
   sfx.hit = function hit(kind, n = 1) {
     if (!sfx.allowed('celebrate') || !ctx || !out) return;
@@ -1031,7 +1049,7 @@
   TRACKS.default = TRACKS.rare;
   // the small shows are sparse, the big ones dense: even out their loudness
   const LEVEL = { quests: 1.6, questclaim: 2.2, daily: 2.4, rare: 1.9, epic: 1.8, legendary: 1.15, mythic: 1.3, ultra: 0.95, plus: 1.1, chosen: 1.0,
-    fallen: 1.0, phoenix: 0.9, frost: 1.1, knight: 1.0, shinigami: 0.85, timecontrol: 0.9, bakano: 1.4, badge1: 1.8, badge2: 1.3, badge3: 1.1, badge4: 1.0, badge5: 0.9, blossomfx: 1.1, techfx: 1.1, acidfx: 0.9, demonfx: 0.95, apex: 1.0,
+    fallen: 1.0, phoenix: 0.9, frost: 1.1, knight: 1.0, shinigami: 0.85, timecontrol: 0.9, bakano: 1.4, badge1: 1.8, badge2: 1.3, badge3: 1.1, badge4: 1.0, badge5: 0.9, podium1: 1.0, podium2: 1.2, podium3: 1.3, blossomfx: 1.1, techfx: 1.1, acidfx: 0.9, demonfx: 0.95, apex: 1.0,
     xmas: 1.15, halloween: 1.0, easter: 1.3, oktoberfest: 1.1, newyear: 0.95,
     twilight: 1.2, rapier: 1.2, falcon: 1.0, goldknight: 0.95, iceblade: 1.1, abyss: 0.95, tide: 1.0, gale: 1.0 };
 

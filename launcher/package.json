@@ -1,7 +1,7 @@
 {
   "name": "slime-client",
   "productName": "Slime Client",
-  "version": "2.40.0",
+  "version": "2.43.0",
   "description": "Slime Client - a fast, beautiful Minecraft launcher",
   "main": "src/main/main.js",
   "author": "Slime Client",

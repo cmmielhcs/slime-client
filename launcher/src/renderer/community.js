@@ -468,66 +468,166 @@
   const STATUS = { open: 'Sign-up open', closed: 'Sign-up closed', live: 'Live now', done: 'Finished', cancelled: 'Cancelled' };
   function tourneys(v) {
     const own = isOwner();
-    body.innerHTML = (own ? `<details class="cm-card cm-owner" id="tf-box"><summary><h4>Owner: new tournament <small>nothing happens on its own – you move it on and enter the results</small></h4></summary>${tForm()}</details>` : '')
+    body.innerHTML = (own ? `<details class="cm-card cm-owner" id="tf-box"><summary><h4>Owner: new tournament <small>at the start time the start screens switch to JOIN NOW – the rest you do here: go live, enter the results</small></h4></summary>${tForm()}</details>` : '')
       + (v.tournaments.length ? v.tournaments.map((t) => `<div class="cm-card cm-tour ${t.status}">
-        <div class="tour-head"><div><h3>${esc(t.title)}</h3><span class="tour-st ${t.status}">${STATUS[t.status]}</span>${t.startsAt ? `<span class="cm-muted">${t.startsAt > Date.now() ? `starts in ${left(t.startsAt)}` : new Date(t.startsAt).toLocaleString()}</span>` : ''}</div>
-          <div class="tour-cta">${t.status === 'open' ? (t.joined ? `<button class="btn btn-ghost" data-leave="${t.id}">Leave</button>` : `<button class="btn btn-gold" data-join="${t.id}" ${t.full ? 'disabled' : ''}>${t.full ? 'Full' : 'Sign up'}</button>`) : ''}
-            ${t.status === 'live' && t.server && t.joined ? `<button class="btn btn-gold" data-play="${esc(t.server)}">Play now</button>` : ''}</div></div>
+        <div class="tour-head"><div><h3>${esc(t.title)}</h3><span class="tour-st ${t.status}">${STATUS[t.status]}</span>${own && t.pushed ? '<span class="tour-onhome">On start screens</span>' : ''}${t.startsAt ? `<span class="cm-muted">${t.startsAt > Date.now() ? `starts in ${left(t.startsAt)}` : new Date(t.startsAt).toLocaleString()}</span>` : ''}</div>
+          <div class="tour-cta">${t.discord ? `<button class="tour-dc" data-dc="${esc(t.discord)}">${window.DISCORD_SVG || ''}Discord</button>` : ''}${t.status === 'open' ? (t.joined ? `<button class="btn btn-ghost" data-leave="${t.id}">Leave</button>` : `<button class="btn btn-gold" data-join="${t.id}" ${t.full ? 'disabled' : ''}>${t.full ? 'Full' : 'Sign up'}</button>`) : ''}
+            ${t.status === 'live' && t.server ? `<button class="btn btn-gold" data-play="${esc(t.server)}">Play now</button>` : ''}</div></div>
         ${t.description ? `<p class="tour-desc">${esc(t.description).replace(/\n/g, '<br>')}</p>` : ''}
-        <div class="tour-facts">${t.kit ? `<span><b>Kit</b> ${esc(t.kit)}</span>` : ''}${t.server ? `<span><b>Server</b> ${esc(t.server)}</span>` : ''}<span><b>Players</b> ${t.players.length} / ${t.maxPlayers}</span></div>
+        <div class="tour-facts">${t.kit ? `<span><b>Kit</b> ${esc(t.kit)}</span>` : ''}${t.server ? `<span><b>Server</b> ${esc(t.server)}</span>` : ''}${t.mc ? `<span><b>Minecraft</b> ${esc(t.mc)}</span>` : ''}<span><b>Players</b> ${t.players.length} / ${t.maxPlayers}</span>${t.boost > 1 && t.status !== 'done' ? `<span class="ht-boost">⚡ ${t.boost}× Slimepoints on the server</span>` : ''}</div>
         <div class="tour-rewards">${t.rewards.map((r) => `<div class="tour-rw p${r.place}"><b>#${r.place}</b>${r.points ? `<span>${pts(r.points)} SP</span>` : ''}${r.item ? `<span>${esc(r.item.name)}</span>` : ''}</div>`).join('')}</div>
         ${t.results.length ? `<div class="tour-results">🏆 ${t.results.map((n, i) => `<span>${i + 1}. ${esc(n)}</span>`).join('')}</div>` : ''}
         ${t.players.length ? `<details><summary>${t.players.length} signed up</summary><div class="cm-names">${t.players.map((n) => `<span>${esc(n)}</span>`).join('')}</div></details>` : ''}
-        ${own && t.status !== 'done' ? `<div class="tour-owner">${['open', 'closed', 'live', 'cancelled'].filter((s) => s !== t.status).map((s) => `<button class="btn btn-ghost" data-st="${s}" data-id="${t.id}">${{ open: 'Open sign-up', closed: 'Close sign-up', live: 'Start (live)', cancelled: 'Cancel' }[s]}</button>`).join('')}
-          <button class="btn btn-ghost" data-edit="${t.id}">Edit</button><input class="input" placeholder="Results: 1st, 2nd, 3rd (Minecraft names, comma)" data-res="${t.id}"><button class="btn btn-gold" data-pay="${t.id}">Finish + pay rewards</button></div>` : ''}
-        ${own && (t.status === 'done' || t.status === 'cancelled') ? `<div class="tour-owner"><button class="btn btn-ghost danger" data-del="${t.id}">Delete</button></div>` : ''}
+        ${own && t.status !== 'done' ? `<div class="tour-owner">${t.status === 'cancelled' ? '' : `<button class="btn btn-ghost tour-push ${t.pushed ? 'on' : ''}" data-push="${t.id}" data-on="${t.pushed ? '' : '1'}">🏆 ${t.pushed ? 'Remove from start screens' : 'Show on start screens'}</button>`}${['open', 'closed', 'live', 'cancelled'].filter((s) => s !== t.status).map((s) => `<button class="btn btn-ghost" data-st="${s}" data-id="${t.id}">${{ open: 'Open sign-up', closed: 'Close sign-up', live: 'Start (live)', cancelled: 'Cancel' }[s]}</button>`).join('')}
+          <button class="btn btn-ghost" data-edit="${t.id}">Edit</button>${finishBox(t)}</div>` : ''}
+        ${own && (t.status === 'done' || t.status === 'cancelled') ? `<div class="tour-owner">${t.status === 'done' && t.pushed ? `<button class="btn btn-ghost" data-push="${t.id}" data-on="">Remove from start screens</button>` : ''}<button class="btn btn-ghost danger" data-del="${t.id}">Delete</button></div>` : ''}
       </div>`).join('') : '<div class="cm-card"><p class="cm-muted">No tournaments right now – they are announced here.</p></div>');
-    const reload = (r) => tourneys(r);
+    const reload = (r) => { tourneys(r); if (window.HomeTournament) HomeTournament.refresh(); };
     $$('[data-join]', body).forEach((b) => (b.onclick = () => act(b, async () => { reload(await req('POST', '/api/tournaments/join', { id: b.dataset.join })); toast('You are signed up!', 'ok'); })));
     $$('[data-leave]', body).forEach((b) => (b.onclick = () => act(b, async () => reload(await req('POST', '/api/tournaments/join', { id: b.dataset.leave, leave: true })))));
     $$('[data-play]', body).forEach((b) => (b.onclick = () => act(b, () => api.friends.join(b.dataset.play))));
+    $$('[data-dc]', body).forEach((b) => (b.onclick = () => api.discord.openInvite(b.dataset.dc)));
     if (!own) return;
     wireForm(v);
     $$('[data-st]', body).forEach((b) => (b.onclick = () => act(b, async () => reload(await req('POST', '/api/admin/tournament/status', { id: b.dataset.id, status: b.dataset.st })))));
+    $$('[data-push]', body).forEach((b) => (b.onclick = () => act(b, async () => {
+      reload(await req('POST', '/api/admin/tournament/push', { id: b.dataset.push, on: b.dataset.on === '1' }));
+      toast(b.dataset.on ? 'Everyone sees it on the start screen now' : 'Removed from the start screens', 'ok');
+    })));
     $$('[data-pay]', body).forEach((b) => (b.onclick = () => {
-      const places = $(`[data-res="${b.dataset.pay}"]`, body).value.split(',').map((x) => x.trim()).filter(Boolean);
-      if (!places.length) return toast('Enter the places first', 'error');
+      const places = $$(`[data-res="${b.dataset.pay}"] input`, body).map((x) => x.value.trim());
+      while (places.length && !places[places.length - 1]) places.pop();
+      if (!places.length) return toast('Enter who won first', 'error');
+      if (places.some((x) => !x)) return toast('There is an empty place in between', 'error');
       if (!confirm(`Finish and pay: ${places.map((n, i) => `${i + 1}. ${n}`).join(', ')}?`)) return;
       act(b, async () => { const r = await req('POST', '/api/admin/tournament/results', { id: b.dataset.pay, places }); toast(`Rewards paid to ${r.paid.length} players`, 'ok'); reload(r); });
     }));
     $$('[data-del]', body).forEach((b) => (b.onclick = () => { if (confirm('Delete this tournament?')) act(b, async () => reload(await req('POST', '/api/admin/tournament/delete', { id: b.dataset.del }))); }));
     $$('[data-edit]', body).forEach((b) => (b.onclick = () => { const t = v.tournaments.find((x) => x.id === b.dataset.edit); fillForm(t); $('#tf-box', body).open = true; $('.cm-owner', body).scrollIntoView({ behavior: 'smooth' }); }));
   }
+  // ---- rewards: one row per place – Slimepoints with − / +, and a cosmetic picked from pictures
+  const LISTS = { cape: 'capes', wings: 'wings', shield: 'shields', bandana: 'bandanas', companion: 'companions', aura: 'auras', armor: 'armors', death: 'deaths', emote: 'emotes', tag: 'nametags' };
+  const TYPE_NAME = { cape: 'Capes', wings: 'Wings', shield: 'Shields', bandana: 'Bandanas', companion: 'Pets', aura: 'Auras', armor: 'Armor', death: 'Death effects', emote: 'Emotes', tag: 'Nametags' };
+  const PRESETS = { Small: [1000, 500, 250], Medium: [2000, 1000, 500], Big: [5000, 2500, 1000] };
+  let prizes = [], boost = 2;
+  const newPrizes = () => PRESETS.Medium.map((points) => ({ points, item: null }));
+  function prizeArt(it) {
+    if (it.type === 'plus') { const i = document.createElement('img'); i.src = state.catalog.badgePlus; return i; }
+    const list = LISTS[it.type], c = list && (state.catalog[list] || []).find((x) => x.id === it.id);
+    return c ? cosmeticCanvas(c, list) : document.createElement('i');
+  }
+  const prizeLine = (r) => (r ? [r.points ? `${pts(r.points)} SP` : '', r.item ? r.item.name : ''].filter(Boolean).join(' + ') : '') || 'no reward';
+  function drawPrizes() {
+    const box = $('#tf-rewards');
+    box.innerHTML = `<div class="tr-top"><span>Rewards</span>${Object.keys(PRESETS).map((k) => `<button type="button" class="tr-pre" data-pre="${k}">${k}</button>`).join('')}</div>
+      ${prizes.map((r, i) => `<div class="tr-row p${i + 1}" data-i="${i}"><span class="tr-medal">${i + 1}</span>
+        <div class="tr-pts"><button type="button" data-step="-1">−</button><input type="number" min="0" max="100000" value="${r.points}"><em>SP</em><button type="button" data-step="1">+</button></div>
+        ${r.item ? `<div class="tr-item"><span>${esc(r.item.name)}</span><button type="button" class="tr-x" data-noitem title="Remove">✕</button></div>` : '<button type="button" class="tr-add" data-pick>+ Add a cosmetic</button>'}
+        ${prizes.length > 1 ? '<button type="button" class="tr-x" data-delrow title="Remove this place">✕</button>' : ''}</div>`).join('')}
+      ${prizes.length < 10 ? `<button type="button" class="tr-add tr-more" data-more>+ Add place ${prizes.length + 1}</button>` : ''}`;
+    $$('.tr-row', box).forEach((row, i) => { const slot = $('.tr-item', row); if (slot) slot.prepend(prizeArt(prizes[i].item)); });
+  }
+  const clampPts = (n) => Math.max(0, Math.min(100000, Math.trunc(Number(n) || 0)));
+  function wirePrizes() {
+    const box = $('#tf-rewards');
+    box.oninput = (e) => { const row = e.target.closest('.tr-row'); if (row) prizes[row.dataset.i].points = clampPts(e.target.value); };
+    box.onchange = () => drawPrizes();
+    box.onclick = (e) => {
+      const b = e.target.closest('button'), row = e.target.closest('.tr-row'), r = row && prizes[row.dataset.i];
+      if (!b) return;
+      if (b.dataset.pre) PRESETS[b.dataset.pre].forEach((p, i) => { if (prizes[i]) prizes[i].points = p; else prizes.push({ points: p, item: null }); });
+      else if (b.dataset.step) r.points = clampPts(r.points + b.dataset.step * (r.points >= 5000 ? 1000 : r.points >= 1000 ? 500 : 100));
+      else if ('more' in b.dataset) prizes.push({ points: Math.max(50, Math.round((prizes.length ? prizes[prizes.length - 1].points : 1000) / 2 / 50) * 50), item: null });
+      else if ('noitem' in b.dataset) r.item = null;
+      else if ('delrow' in b.dataset) prizes.splice(Number(row.dataset.i), 1);
+      else if ('pick' in b.dataset) return pickPrize((it) => { r.item = it; drawPrizes(); });
+      drawPrizes();
+    };
+  }
+  function pickPrize(done) {
+    const m = document.createElement('div');
+    m.className = 'modal';
+    m.innerHTML = `<div class="modal-card tp-card"><div class="modal-head"><div><h3>Pick a reward</h3><p>Click a cosmetic – the winner gets it for free.</p></div>
+        <button class="icon-btn" data-close><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="modal-tools"><label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input placeholder="Search cosmetics..." spellcheck="false"></label></div>
+      <div class="tp-types"><button class="on" data-ty="">All</button>${Object.entries(TYPE_NAME).map(([k, n]) => `<button data-ty="${k}">${n}</button>`).join('')}</div><div class="tp-grid"></div></div>`;
+    document.body.append(m);
+    const grid = $('.tp-grid', m), q = $('input', m);
+    const ORDER = ['ultra', 'mythic', 'legendary', 'epic', 'rare', 'common', 'exclusive'];
+    const all = [{ type: 'plus', id: 'plus', name: 'Slime+', rarity: 'rank' }].concat(Object.entries(LISTS).flatMap(([type, list]) => (state.catalog[list] || []).filter((c) => !c.variantOf && !c.discord).map((c) => ({ type, id: c.id, name: c.name, rarity: c.rarity })))
+      .sort((a, b) => ORDER.indexOf(a.rarity) - ORDER.indexOf(b.rarity)));
+    let ty = '';
+    const draw = () => {
+      const w = q.value.trim().toLowerCase();
+      grid.innerHTML = '';
+      const hits = all.filter((x) => (!ty || x.type === ty) && (!w || x.name.toLowerCase().includes(w)));
+      for (const x of hits.slice(0, 160)) {
+        const b = document.createElement('button');
+        b.className = 'tp-it';
+        b.innerHTML = `<b>${esc(x.name)}</b><small style="color:${RAR[x.rarity] || '#ffd36b'}">${esc(x.type === 'plus' ? 'Rank' : `${x.rarity} · ${TYPE_NAME[x.type]}`)}</small>`;
+        b.prepend(prizeArt(x));
+        b.onclick = () => { close(); done({ type: x.type, id: x.id, name: x.name }); };
+        grid.append(b);
+      }
+      if (!hits.length) grid.innerHTML = '<p class="cm-muted">Nothing found.</p>';
+      else if (hits.length > 160) grid.insertAdjacentHTML('beforeend', '<p class="cm-muted" style="grid-column:1/-1">Search or pick a type to see more.</p>');
+    };
+    const key = (e) => { if (e.key === 'Escape') close(); };
+    const close = () => { removeEventListener('keydown', key); m.classList.remove('open'); setTimeout(() => m.remove(), 300); };
+    addEventListener('keydown', key);
+    m.onclick = (e) => { if (e.target === m || e.target.closest('[data-close]')) close(); const b = e.target.closest('[data-ty]'); if (b) { ty = b.dataset.ty; $$('[data-ty]', m).forEach((x) => x.classList.toggle('on', x === b)); draw(); } };
+    q.oninput = draw;
+    draw();
+    requestAnimationFrame(() => { m.classList.add('open'); q.focus(); });
+  }
+  /** Who won: a name per place, the signed-up players are suggested. */
+  const finishBox = (t) => `<details class="tour-fin"><summary>🏁 Finish the tournament</summary><div class="tr-box" data-res="${t.id}">
+      <datalist id="tl-${t.id}">${t.players.map((n) => `<option value="${esc(n)}">`).join('')}</datalist>
+      ${Array.from({ length: Math.max(3, t.rewards.length) }, (_, i) => `<div class="tr-row p${i + 1}"><span class="tr-medal">${i + 1}</span><input class="input" list="tl-${t.id}" maxlength="16" spellcheck="false" placeholder="Minecraft name"><small>${esc(prizeLine(t.rewards.find((r) => r.place === i + 1)))}</small></div>`).join('')}
+      <button class="btn btn-gold tr-more" data-pay="${t.id}">Finish + pay rewards</button></div></details>`;
+
   function tForm() {
     return `<div class="cm-form tf"><input type="hidden" id="tf-id">
       <label>Title<input class="input" id="tf-title" maxlength="60" placeholder="Slime Cup #1"></label>
       <label>Server<input class="input" id="tf-server" placeholder="play.example.net"></label>
+      <label>Minecraft version <input class="input" id="tf-mc" maxlength="8" placeholder="1.21.11 (empty = any)"></label>
       <label>Kit<input class="input" id="tf-kit" maxlength="200" placeholder="Iron armour, sword, bow, 16 arrows"></label>
       <label>Max players<input class="input" id="tf-max" type="number" min="2" max="512" value="16"></label>
       <label>Starts<input class="input" id="tf-start" type="datetime-local"></label>
       <label class="wide">Description<textarea class="input" id="tf-desc" rows="3" maxlength="1500" placeholder="Rules, format (best of 3, brackets), what to bring…"></textarea></label>
-      <label class="wide"><span>Rewards – one place per line: <code>points</code> or <code>points | type:id</code> (e.g. <code>2000 | cape:void</code>)</span><textarea class="input" id="tf-rewards" rows="3" placeholder="2000&#10;1000&#10;500"></textarea></label>
+      <label class="wide">Discord server <input class="input" id="tf-discord" maxlength="120" placeholder="https://discord.gg/… (players join with one click, empty = none)"></label>
+      <div class="wide"><div class="tr-top" style="margin-bottom:5px"><span>Slimepoints boost for everyone playing on the tournament server</span></div>
+        <div class="tf-boost" id="tf-boost">${[[1, 'No boost'], [1.5, '1.5×'], [2, '2×'], [3, '3×']].map(([v, n]) => `<button type="button" data-b="${v}">${n}</button>`).join('')}</div></div>
+      <div class="wide tr-box" id="tf-rewards"></div>
+      <label class="switch-row wide"><span>Show on everyone's start screen (launcher + in-game) – replaces the one shown now</span><input type="checkbox" id="tf-push"><i class="switch"></i></label>
       <div class="wide input-row"><button class="btn btn-ghost" id="tf-clear">Clear</button><button class="btn btn-gold" id="tf-save">Save tournament</button></div></div>`;
   }
   function fillForm(t) {
     $('#tf-id').value = t ? t.id : '';
+    $('#tf-mc').value = t ? t.mc || '' : ''; $('#tf-push').checked = Boolean(t && t.pushed);
     $('#tf-title').value = t ? t.title : ''; $('#tf-server').value = t ? t.server : ''; $('#tf-kit').value = t ? t.kit : '';
     $('#tf-max').value = t ? t.maxPlayers : 16; $('#tf-desc').value = t ? t.description : '';
     $('#tf-start').value = t && t.startsAt ? new Date(t.startsAt - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
-    $('#tf-rewards').value = t ? t.rewards.map((r) => `${r.points || 0}${r.item ? ` | ${r.item.type}:${r.item.id}` : ''}`).join('\n') : '';
+    $('#tf-discord').value = t ? t.discord || '' : '';
+    setBoost(t ? t.boost || 1 : 2);
+    prizes = [];
+    // places keep their number, also when one in between has no reward
+    if (t) for (const r of t.rewards) { while (prizes.length < r.place - 1) prizes.push({ points: 0, item: null }); prizes.push({ points: r.points || 0, item: r.item || null }); }
+    if (!prizes.length) prizes = newPrizes();
+    drawPrizes();
     $('#tf-save').textContent = t ? 'Save changes' : 'Save tournament';
   }
+  function setBoost(v) { boost = v; $$('#tf-boost button').forEach((b) => b.classList.toggle('on', Number(b.dataset.b) === v)); }
   function wireForm() {
+    prizes = newPrizes(); drawPrizes(); wirePrizes(); setBoost(2);
+    $('#tf-boost').onclick = (e) => { if (e.target.dataset.b) setBoost(Number(e.target.dataset.b)); };
     $('#tf-clear').onclick = () => fillForm(null);
     $('#tf-save').onclick = (e) => act(e.target, async () => {
-      const rewards = $('#tf-rewards').value.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => {
-        const [p, it] = l.split('|').map((x) => (x || '').trim());
-        const [type, id] = (it || '').split(':');
-        return { points: Number(p) || 0, ...(type && id ? { item: { type, id } } : {}) };
-      });
+      const rewards = prizes.map((r) => ({ points: r.points, ...(r.item ? { item: { type: r.item.type, id: r.item.id } } : {}) }));
       const start = $('#tf-start').value ? new Date($('#tf-start').value).getTime() : null;
       const r = await req('POST', '/api/admin/tournament', { id: $('#tf-id').value || undefined, title: $('#tf-title').value, server: $('#tf-server').value, kit: $('#tf-kit').value,
-        maxPlayers: Number($('#tf-max').value), description: $('#tf-desc').value, rewards, startsAt: start });
+        maxPlayers: Number($('#tf-max').value), description: $('#tf-desc').value, rewards, startsAt: start, mc: $('#tf-mc').value, discord: $('#tf-discord').value, boost, pushed: $('#tf-push').checked });
+      if (window.HomeTournament) HomeTournament.refresh();
       toast('Tournament saved', 'ok');
       tourneys(r);
     });
@@ -574,13 +674,34 @@
     const u = state.account && state.account.user;
     if (!u) return;
     $('#community-dot').classList.toggle('hidden', !(u.openPolls > 0 || (u.trade && !u.trade.started)));
-    const notes = (u.notices || []).filter((n) => !shown.has(n.at));
+    let notes = (u.notices || []).filter((n) => !shown.has(n.at));
+    // a tournament place waits until you are looking at the launcher, then it gets its own show
+    const won = notes.filter((n) => n.place >= 1 && n.place <= 3);
+    if (won.length && (state.running || document.hidden)) { clearTimeout(podiumLater); podiumLater = setTimeout(onAccount, 4000); return; }
+    notes = notes.filter((n) => !won.includes(n));
+    if (won.length) { won.forEach((n) => { shown.add(n.at); podium(n); }); if (!notes.length) api.account.request('POST', '/api/notices/seen').catch(() => {}); }
     if (notes.length) {
       notes.forEach((n) => { shown.add(n.at); toast(n.text, 'ok'); });
       api.account.request('POST', '/api/notices/seen').catch(() => {});
     }
   }
   const shown = new Set();
+  let podiumLater = null;
+  /** 1st, 2nd or 3rd place of a tournament: the podium with all three, you on your step (celebrate.js). */
+  async function podium(n) {
+    const busy = () => document.querySelector('#capri-breach, .crate-show') || ['#celebrate', '#pass-show', '#apex-fx'].some((q) => { const e = document.querySelector(q); return e && !e.hidden; }) || document.querySelector('#app.hidden');
+    await new Promise((r) => setTimeout(r, 700));
+    while (busy()) await new Promise((r) => setTimeout(r, 400));
+    const pod = document.createElement('div'), top = n.top && n.top.length ? n.top : [];
+    pod.className = 'pod';
+    pod.innerHTML = [2, 1, 3].filter((p) => top[p - 1] || p === n.place).map((p) => `<div class="pod-col c${p} ${p === n.place ? 'me' : ''}"><div class="pod-who">${p === 1 && n.place === 1 ? '<svg class="pod-crown" viewBox="0 0 46 32"><path d="M4 28 1 7l11 8L23 1l11 14 11-8-3 21z"/></svg>' : ''}<img alt=""><b>${esc(top[p - 1] || '')}</b></div><div class="pod-step">${p}</div></div>`).join('');
+    $$('.pod-col', pod).forEach((c) => friendHead($('b', c).textContent, $('img', c)));
+    const reward = document.createElement('div');
+    reward.className = 'pod-won';
+    if (n.points) reward.insertAdjacentHTML('beforeend', `<span>+${pts(n.points)} SP</span>`);
+    if (n.item) { const s = document.createElement('span'); s.append(prizeArt(n.item), n.item.name); reward.append(s); }
+    celebrate({ tier: `podium${n.place}`, item: pod, reward, rarity: n.title, title: ['', 'CHAMPION', '2nd place!', '3rd place!'][n.place], onClose: () => refreshAccount(false, { quiet: true }) });
+  }
 
-  window.CM = { open: () => render(), onAccount, tab: (t) => { go('community'); setTab(t); } };
+  window.CM = { podium, open: () => render(), onAccount, tab: (t) => { go('community'); setTab(t); } };
 })();

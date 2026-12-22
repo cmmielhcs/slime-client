@@ -58,7 +58,8 @@ public final class ModuleManager {
     public static VisualModules.TotemParticles TOTEM;
     public static VisualModules.WorldChanger WORLD_CHANGER;
     public static net.slimeclient.module.impl.LyricsModule LYRICS;
-    public static net.slimeclient.module.impl.PvpBotModule PVP_BOT;
+    public static net.slimeclient.module.impl.PlaceModules.PartyPingModule PARTY_PINGS;
+    public static net.slimeclient.module.impl.PlaceModules.ChestSearchModule CHEST_SEARCH;
     public static net.slimeclient.module.impl.HitboxModule HITBOXES;
     public static net.slimeclient.module.impl.TntTimerModule TNT_TIMER;
     public static net.slimeclient.module.impl.PackMixerModule PACK_MIXER;
@@ -158,9 +159,11 @@ public final class ModuleManager {
         REACH = add(new HudModules.ReachDisplay());
         COMBO = add(new HudModules.ComboCounter());
         LYRICS = add(new net.slimeclient.module.impl.LyricsModule());
-        PVP_BOT = add(new net.slimeclient.module.impl.PvpBotModule());
         BETTER_HEARTS = add(new VisualModules.BetterHearts());
         BETTER_ARMOR = add(new VisualModules.BetterArmor());
+        // 2.43
+        PARTY_PINGS = add(new net.slimeclient.module.impl.PlaceModules.PartyPingModule());
+        CHEST_SEARCH = add(new net.slimeclient.module.impl.PlaceModules.ChestSearchModule());
         // 2.28
         CHUNK_BORDERS = add(new net.slimeclient.module.impl.WorldTools.ChunkBorders());
         LIGHT_LEVEL = add(new net.slimeclient.module.impl.WorldTools.LightLevel());

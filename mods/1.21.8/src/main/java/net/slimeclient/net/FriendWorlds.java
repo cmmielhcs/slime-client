@@ -45,6 +45,19 @@ public final class FriendWorlds {
         return SlimeNet.configured();
     }
 
+    /** The friend whose world you are in (joined through the launcher's tunnel), by uuid; otherwise null. */
+    public static String host() {
+        var s = Minecraft.getInstance().getCurrentServer();
+        if (s == null || s.ip == null) return null;
+        if (hostUuid != null && s.ip.equals(hostAddress)) return hostUuid;
+        // started by the launcher straight into a friend's world
+        String started = System.getProperty("slimeclient.friendworld", "");
+        int cut = started.indexOf('@');
+        return cut > 0 && s.ip.equals(started.substring(cut + 1)) ? started.substring(0, cut) : null;
+    }
+
+    private static String hostUuid, hostAddress, joiningUuid;
+
     /** The friend being joined right now, or null. */
     public static String joining() {
         return joining;
@@ -89,6 +102,7 @@ public final class FriendWorlds {
             // an old answer has another id and is skipped anyway
         }
         joining = e.name();
+        joiningUuid = e.uuid();
         message = null;
         requestId = System.currentTimeMillis();
         deadline = requestId + WAIT_MS;
@@ -122,6 +136,8 @@ public final class FriendWorlds {
     }
 
     private static void connect(Minecraft mc, int port, String name) {
+        hostUuid = joiningUuid;
+        hostAddress = "127.0.0.1:" + port;
         connectTo(mc, "127.0.0.1:" + port, name + "'s world");
     }
 

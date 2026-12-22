@@ -26,6 +26,10 @@
     badge3:    { colors: ['#ffb347', '#ffd36b', '#fff1c2', '#ffffff'], ms: 6200, closeAt: 1800 },
     badge4:    { colors: ['#ff4dd8', '#7fe9ff', '#fff27a', '#9dff7a', '#ffffff'], ms: 7800, closeAt: 2400 },
     badge5:    { colors: ['#ff3b5c', '#b03cff', '#ffb347', '#7fe9ff', '#ffffff'], ms: 9800, closeAt: 3400 },
+    // 2.42: places 1-3 of a tournament (SHOWS.podium)
+    podium1:   { colors: ['#ffcd46', '#fff1b8', '#ffffff', '#ff9d2e'], ms: 13000, closeAt: 4200 },
+    podium2:   { colors: ['#cdd7e4', '#ffffff', '#8fb4e8'], ms: 9500, closeAt: 3200 },
+    podium3:   { colors: ['#e0995a', '#ffcf9e', '#ffffff'], ms: 8000, closeAt: 2800 },
     // 2.28: the holiday bundles, each with its own little story
     xmas:        { colors: ['#ff4d4d', '#ffd36b', '#7cff9b', '#ffffff'], ms: 14500, closeAt: 6200 },
     halloween:   { colors: ['#ff8a1a', '#b04dff', '#ffd36b', '#7cff6b'], ms: 16500, closeAt: 8200 },
@@ -2051,6 +2055,56 @@
     }
     g.globalAlpha = 1;
   }
+  /** 2.42: a tournament place. The steps rise 3 - 2 - 1, the players drop onto them, you land last. o.reward: an element. */
+  SHOWS.podium = function podium(o, place) {
+    const cols = cur.t.colors, few = isReduced(), HIT = [0, 2100, 1700, 1500][place];
+    const el = (n) => els.item.querySelector(`.c${n}`);
+    const drop = (n) => { const w = el(n) && el(n).querySelector('.pod-who'); if (w) show(w); };
+    let spot = 0;
+    els.sub.textContent = '';
+    if (o.reward) els.sub.append(o.reward);
+    els.title.textContent = '';
+    show(els.item);
+    [3, 2, 1].forEach((n, i) => at(150 + i * 330, () => { if (el(n)) { el(n).classList.add('up'); cur.shake = 5; } }));
+    [3, 2, 1].filter((n) => n !== place).forEach((n, i) => at(1050 + i * 230, () => drop(n)));
+    at(HIT - 420, () => drop(place));
+    cur.scene = (dt, t) => {
+      // two search lights that meet on you
+      spot = Math.min(1, spot + dt * 1.6);
+      const me = el(place), r = me && me.getBoundingClientRect(), x = r ? r.left + r.width / 2 : cx, y = r ? r.top + 60 : cy;
+      const k = Math.min(1, t / HIT), e = 1 - Math.pow(1 - k, 3);
+      g.globalCompositeOperation = 'lighter';
+      for (const s of [-1, 1]) {
+        const tx = x + s * (1 - e) * W * 0.4 * Math.cos(t / 260), sx = W / 2 + s * W * 0.42;
+        const gr = g.createLinearGradient(sx, 0, tx, y);
+        gr.addColorStop(0, cols[0]); gr.addColorStop(1, 'rgba(0,0,0,0)');
+        g.globalAlpha = 0.2 * spot; g.fillStyle = gr;
+        g.beginPath(); g.moveTo(sx - 10, -10); g.lineTo(sx + 10, -10); g.lineTo(tx + 80, y + 60); g.lineTo(tx - 80, y + 60); g.closePath(); g.fill();
+      }
+    };
+    at(HIT, () => {
+      flash(['', 'rgba(255,215,110,0.85)', 'rgba(215,228,245,0.6)', 'rgba(255,175,110,0.5)'][place], [0, 850, 600, 500][place]);
+      cur.shake = [0, 24, 14, 9][place];
+      ring('#ffffff', { w: 9, speed: 1600, life: 0.6 }); ring(cols[0], { w: 7 });
+      if (place === 1) ring(cols[3], { w: 5, speed: 520, life: 1.1 });
+      burst(few ? 16 : [0, 200, 110, 70][place], { shape: place === 1 ? ['coin', 'star', 'dot'] : ['star', 'dot'], min: 180, max: [0, 1050, 760, 600][place], g: 260, sMin: 2, sMax: 6, life: 2.2 });
+      confetti(few ? 10 : [0, 120, 70, 45][place], cols);
+      if (place < 3) cur.rays = { a: 0, target: place === 1 ? 0.8 : 0.35, spin: 0, speed: 0.2, count: 18, colors: cols };
+      const crown = els.item.querySelector('.pod-crown'); if (crown) show(crown);
+    });
+    at(HIT + 250, () => show(els.rarity));
+    at(HIT + 420, () => { if (place === 1) letters(els.title, o.title, 70); else els.title.textContent = o.title; show(els.title); });
+    at(HIT + 900, () => show(els.sub));
+    if (!few) {
+      const n = [0, 13, 4, 0][place];
+      for (let i = 0; i < n; i++) at(HIT + 700 + i * 520, () => firework(rnd(W * 0.08, W * 0.92), rnd(H * 0.08, H * 0.38), pick([cols, ['#ffffff', cols[0]]])));
+      if (place === 1) for (const d of [2200, 4400, 6600]) at(HIT + d, () => confetti(80, cols, pick(['confetti', 'coin'])));
+    }
+    cur.tick = (t, dt) => {
+      if (t > HIT && Math.random() < dt * [0, 24, 14, 9][place]) P({ x: cx + rnd(-230, 230), y: cy + rnd(-150, 120), max: rnd(0.6, 1.3), size: rnd(1.5, 3.5), shape: 'star', color: pick(cols), fadeIn: true });
+    };
+  };
+
   SHOWS.badge = function badge(o, lvl) {
     const c = cur, cols = cur.t.colors;
     root.classList.add(`badge-l${lvl}`);
@@ -3914,6 +3968,7 @@
        twilight: () => SHOWS.twilight(o), rapier: () => SHOWS.rapier(o), falcon: () => SHOWS.falcon(o), goldknight: () => SHOWS.goldknight(o),
        iceblade: () => SHOWS.iceblade(o), abyss: () => SHOWS.abyss(o), tide: () => SHOWS.tide(o), gale: () => SHOWS.gale(o),
        badge1: () => SHOWS.badge(o, 1), badge2: () => SHOWS.badge(o, 2), badge3: () => SHOWS.badge(o, 3), badge4: () => SHOWS.badge(o, 4), badge5: () => SHOWS.badge(o, 5),
+       podium1: () => SHOWS.podium(o, 1), podium2: () => SHOWS.podium(o, 2), podium3: () => SHOWS.podium(o, 3),
        default: () => SHOWS.basic(o, 1) })[tier]();
     at(cur.t.closeAt, () => { c.closable = true; show(els.hint); });
     at(cur.t.ms, () => cur === c && close());

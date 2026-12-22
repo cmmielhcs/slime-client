@@ -249,11 +249,11 @@ public final class SlimeNet {
     }
 
     // ------------------------------------------------------------------ http
-    private static CompletableFuture<JsonElement> get(String path) {
+    static CompletableFuture<JsonElement> get(String path) {
         return send(HttpRequest.newBuilder(URI.create(API + path)).GET());
     }
 
-    private static CompletableFuture<JsonElement> post(String path, JsonObject body) {
+    static CompletableFuture<JsonElement> post(String path, JsonObject body) {
         return send(HttpRequest.newBuilder(URI.create(API + path))
                 .header("Content-Type", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(GSON.toJson(body))));
@@ -262,7 +262,7 @@ public final class SlimeNet {
     private static synchronized HttpClient client() {
         if (http == null && !httpBroken) {
             try {
-                http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
+                http = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(Duration.ofSeconds(5)).build();
             } catch (Throwable t) {
                 httpBroken = true;
                 SlimeClient.LOG.warn("Slime server features disabled: could not create an HTTP client", t);
@@ -299,7 +299,7 @@ public final class SlimeNet {
         return t;
     }
 
-    private static String message(Throwable t) {
+    static String message(Throwable t) {
         Throwable r = rootCause(t);
         return r instanceof IllegalStateException ? r.getMessage() : "Slime server unreachable";
     }

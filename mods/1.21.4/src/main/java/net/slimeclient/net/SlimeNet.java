@@ -85,6 +85,8 @@ public final class SlimeNet {
     private static HttpClient http;
     private static boolean httpBroken;
     private static final Map<UUID, Remote> REMOTE = new ConcurrentHashMap<>();
+    /** 2.43: the figures on Hideout statues, by their made-up id. */
+    public static final Map<UUID, Remote> STATUES = new ConcurrentHashMap<>();
     private static final Set<UUID> PENDING = ConcurrentHashMap.newKeySet();
     /** The cosmetic colours of other players (Cosmetic Colors). */
     private static final Map<UUID, java.util.Map<String, Integer>> COLORS = new ConcurrentHashMap<>();
@@ -228,7 +230,8 @@ public final class SlimeNet {
     public static final Set<UUID> MENU_LOOKUPS = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
     public static Remote remote(UUID uuid) {
-        return REMOTE.get(uuid);
+        Remote slimeStatue = STATUES.isEmpty() ? null : STATUES.get(uuid);
+        return slimeStatue != null ? slimeStatue : REMOTE.get(uuid);
     }
 
     /** Called every client tick: heartbeat and lookups for players we have not asked about yet. */
@@ -257,7 +260,7 @@ public final class SlimeNet {
         ids.addAll(MENU_LOOKUPS); // 2.38: party members standing in the main menu
         if (mc.getConnection() != null) for (var e : mc.getConnection().getOnlinePlayers()) ids.add(e.getProfile().getId());
         for (UUID id : ids) {
-            if (mc.player != null && id.equals(mc.player.getUUID())) continue;
+            if (mc.player != null && id.equals(mc.player.getUUID()) || STATUES.containsKey(id)) continue;
             Remote r = REMOTE.get(id);
             if ((r == null || now - r.fetched() > LOOKUP_TTL) && !PENDING.contains(id)) {
                 ask.add(id.toString().replace("-", ""));
@@ -298,6 +301,12 @@ public final class SlimeNet {
 
     public static java.util.Map<String, Integer> colors(UUID uuid) {
         return COLORS.get(uuid);
+    }
+
+    /** What a statue wears: {cape, shield, wings …} as the server stored it. */
+    public static void statue(UUID id, JsonObject p) {
+        STATUES.put(id, new Remote(null, str(p, "cape"), str(p, "shield"), str(p, "wings"), str(p, "bandana"), str(p, "companion"), str(p, "death"), str(p, "aura"), true, false, null, System.currentTimeMillis()));
+        net.slimeclient.cosmetic.Cosmetics.remoteArmor(id, str(p, "armor"));
     }
 
     public static void clearWorld() {

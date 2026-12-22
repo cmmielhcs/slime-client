@@ -50,7 +50,7 @@ final class DevUiTest {
                 mc.options.onboardAccessibility = false;
                 mc.setScreen(new net.minecraft.client.gui.screens.TitleScreen());
             }
-            if (mc.screen instanceof net.slimeclient.gui.SlimeTitleScreen && mc.getOverlay() == null) ticks = 0;
+            if ((mc.screen instanceof net.slimeclient.gui.SlimeTitleScreen || mc.screen instanceof net.slimeclient.gui.home.SlimeHomeScreen) && mc.getOverlay() == null) ticks = 0;
             return;
         }
         ticks++;
@@ -99,6 +99,10 @@ final class DevUiTest {
         world++;
         if (DevMenuTest.ON) {
             DevMenuTest.world(mc, world);
+            return;
+        }
+        if (DevPlaceTest.ON) {
+            DevPlaceTest.tick(mc, world);
             return;
         }
         if (DevModuleTest.ON) {

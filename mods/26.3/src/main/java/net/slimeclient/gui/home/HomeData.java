@@ -35,7 +35,16 @@ public final class HomeData {
     public static volatile boolean worldsLoaded;
     private static final Map<String, FaviconTexture> WORLD_ICONS = new HashMap<>();
 
+    /** Minecraft's world and server lists share these texture names and release them on closing: read the icons again. */
+    private static void dropIcons() {
+        WORLD_ICONS.values().forEach(FaviconTexture::close);
+        WORLD_ICONS.clear();
+        SERVER_ICONS.values().forEach(FaviconTexture::close);
+        SERVER_ICONS.clear();
+    }
+
     public static void loadWorlds() {
+        dropIcons();
         Minecraft mc = Minecraft.getInstance();
         try {
             var src = mc.getLevelSource();

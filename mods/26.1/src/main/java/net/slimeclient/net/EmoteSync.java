@@ -38,7 +38,7 @@ public final class EmoteSync {
         JsonArray ids = new JsonArray();
         Map<String, UUID> byId = new HashMap<>();
         for (Player p : mc.level.players()) {
-            if (p == mc.player) continue;
+            if (p == mc.player || SlimeNet.STATUES.containsKey(p.getUUID())) continue;
             String id = p.getUUID().toString().replace("-", "");
             ids.add(id);
             byId.put(id, p.getUUID());

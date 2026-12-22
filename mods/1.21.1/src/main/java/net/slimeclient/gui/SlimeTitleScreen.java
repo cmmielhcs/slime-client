@@ -154,6 +154,8 @@ public class SlimeTitleScreen extends Screen {
         // ---------------------------------------------------------- account chip
         drawAccount(ctx, enter(0.35f));
 
+        drawTournament(ctx, enter(0.45f)); // 2.42
+
         // ---------------------------------------------------------- footer
         float fe = enter(0.6f);
         String footer = "Slime Client " + SlimeClient.VERSION;
@@ -165,6 +167,7 @@ public class SlimeTitleScreen extends Screen {
         float hw = width(hint) * 0.75f;
         if (width / 2f - hw / 2 > left + 12 && width / 2f + hw / 2 < right - 12) centeredText(ctx, hint, width / 2f, height - 12, textAlpha(0xFF6F7D74, fe), 0.75f, false);
 
+        TournamentShow.draw(ctx, width, height);
         if (fadeIn) {
             float f = 1 - Math.min(1, t / 0.9f);
             if (f > 0) ctx.fill(0, 0, width, height, alpha(0xFF000000, f));
@@ -255,6 +258,59 @@ public class SlimeTitleScreen extends Screen {
         }
     }
 
+    // 2.42: the pushed tournament right of the buttons, or as one line above the footer in a small window
+    private java.util.List<TournamentCard.Area> tourAreas = java.util.List.of();
+    private String tourNote = "";
+    private long tourNoteAt;
+
+    private void drawTournament(GuiGraphics ctx, float e) {
+        tourAreas = java.util.List.of();
+        var t = net.slimeclient.net.TournamentFeed.current;
+        if (t != null && e > 0.01f) {
+            float room = width - 8 - (bx + bw) - 12, w = Math.min(190, room), h = TournamentCard.height(t);
+            if (w >= 126) {
+                float x = width - 8 - w + (1 - e) * 20, y = Math.max(44, by + 59 - h / 2);
+                glow(ctx, x, y, w, h, 8, alpha(TournamentCard.color(t), (t.started() ? 0.5f : t.ended() ? 0.1f : 0.25f) * e), 7);
+                roundRect(ctx, x, y, w, h, 8, alpha(0xE00B0F0D, e));
+                tourAreas = TournamentCard.draw(ctx, t, x, y, w, e, mouseX, mouseY, since(), this::tourSay, this::tourJoin);
+            } else {
+                float sw = Math.min(300, width - 12);
+                tourAreas = TournamentCard.strip(ctx, t, (width - sw) / 2, height - 29, sw, e, mouseX, mouseY, since(), this::tourSay, this::tourJoin);
+            }
+        }
+        float left = 1 - (System.currentTimeMillis() - tourNoteAt) / 3500f;
+        if (left > 0) {
+            float a = Math.min(1, left * 6), w = width(tourNote) * 0.9f + 18;
+            roundRect(ctx, (width - w) / 2, 6, w, 17, 6, alpha(0xF00B0F0D, a));
+            centeredText(ctx, tourNote, width / 2f, 11, textAlpha(0xFFFFFFFF, a), 0.9f, false);
+        }
+    }
+
+    private void tourSay(String s) {
+        tourNote = s;
+        tourNoteAt = System.currentTimeMillis();
+    }
+
+    private void tourJoin(net.minecraft.client.multiplayer.ServerData s) {
+        net.minecraft.client.gui.screens.ConnectScreen.startConnecting(this, minecraft, net.minecraft.client.multiplayer.resolver.ServerAddress.parseString(s.ip), s, false, null);
+    }
+
+    private boolean tourClick(double mx, double my) {
+        if (enter(0.45f) < 0.6f) return false;
+        for (TournamentCard.Area a : tourAreas) {
+            if (!hovered(mx, my, a.x(), a.y(), a.w(), a.h())) continue;
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+            a.run().run();
+            return true;
+        }
+        return false;
+    }
+
+    /** dev (-Phometest): click JOIN NOW. */
+    public void devJoinTournament() {
+        for (TournamentCard.Area a : tourAreas) if (a.main()) a.run().run();
+    }
+
     private void drawAccount(GuiGraphics ctx, float e) {
         if (minecraft == null) return;
         SlimeNet.Account acc = SlimeNet.account;
@@ -281,6 +337,7 @@ public class SlimeTitleScreen extends Screen {
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
         if (button == 0) {
+            if (tourClick(mx, my)) return true;
             for (int i = 0; i < buttons.size(); i++) {
                 float[] r = rect(i);
                 if (enter(0.18f + i * 0.07f) > 0.6f && hovered(mx, my, r[0], r[1], r[2], r[3])) {

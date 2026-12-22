@@ -54,7 +54,7 @@ contextBridge.exposeInMainWorld('slime', {
     snapshot: () => invoke('app:snapshot'),
   },
   cosmetics: { catalog: () => invoke('cosmetics:catalog') },
-  discord: { status: () => invoke('discord:status'), openLink: (url) => invoke('discord:openLink', url) },
+  discord: { status: () => invoke('discord:status'), openLink: (url) => invoke('discord:openLink', url), openInvite: (url) => invoke('discord:openInvite', url) },
   update: {
     status: () => invoke('update:status'),
     download: () => invoke('update:download'),
@@ -145,6 +145,7 @@ contextBridge.exposeInMainWorld('slime', {
     pingServer: (address) => invoke('servers:ping', address),
     myServers: () => invoke('servers:mine'),
     addServer: (address, name) => invoke('servers:add', address, name),
+    hideout: (key) => invoke('game:hideout', key),
     joinWorld: (hostUuid, launch) => invoke('host:join', hostUuid, launch),
   },
   versions: { list: () => invoke('versions:list') },

@@ -18,11 +18,14 @@
   <link rel="stylesheet" href="gallery.css" />
   <link rel="stylesheet" href="servers.css" />
   <link rel="stylesheet" href="community.css" />
+  <link rel="stylesheet" href="tournament.css" />
   <link rel="stylesheet" href="tour.css" />
   <link rel="stylesheet" href="bio.css" />
   <link rel="stylesheet" href="skineditor.css" />
   <link rel="stylesheet" href="welcome.css" />
   <link rel="stylesheet" href="discordlink.css" />
+  <link rel="stylesheet" href="look243.css" />
+  <link rel="stylesheet" href="hideouts.css" />
   <link rel="stylesheet" href="rarityfx.css" />
   <link rel="stylesheet" href="perf.css" />
 </head>
@@ -72,27 +75,30 @@
     <nav class="rail">
       <div class="rail-indicator"></div>
       <button class="rail-btn active" data-page="home" data-tip="Home">
-        <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><small>Home</small>
       </button>
       <button class="rail-btn rail-group" data-group="play" data-tip="Play – mods, modpacks and servers">
-        <svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><small>Play</small>
         <i class="rail-dot hidden"></i>
       </button>
       <button class="rail-btn rail-group" data-group="style" data-tip="Cosmetics – wardrobe and shop">
-        <svg viewBox="0 0 24 24"><path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg><small>Style</small>
         <i class="rail-dot hidden"></i>
       </button>
+      <button class="rail-btn" data-page="hideout" data-tip="Your Slime Hideout">
+        <svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10v9.5h11V10"/><path d="M12 17.2s-2.8-1.6-2.8-3.4a1.5 1.5 0 0 1 2.8-.8 1.5 1.5 0 0 1 2.8.8c0 1.8-2.8 3.4-2.8 3.4z"/></svg><small>Hideout</small>
+      </button>
       <button class="rail-btn rail-group" data-group="rewards" data-tip="Rewards – Apex Pass and quests">
-        <svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg><small>Rewards</small>
         <i class="rail-dot hidden"></i>
       </button>
       <button class="rail-btn rail-group" data-group="social" data-tip="Social – friends, community and clips">
-        <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.2c2.9.2 5 2.2 5 5.3"/></svg>
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.2c2.9.2 5 2.2 5 5.3"/></svg><small>Social</small>
         <i class="rail-dot hidden"></i>
       </button>
       <div class="rail-spacer"></div>
       <button class="rail-btn" data-page="settings" data-tip="Settings">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><small>Settings</small>
       </button>
       <button class="rail-avatar" id="rail-avatar" data-page="profile" data-tip="Your profile"><img id="rail-head" alt="" /></button>
     </nav>
@@ -117,11 +123,17 @@
           <div class="hero">
             <div class="eyebrow"><span class="dot"></span><span id="greet">Welcome back</span></div>
             <h1 class="hero-title">SLIME<br /><span>CLIENT</span></h1>
+            <div class="hidden" id="home-tour"></div>
             <p class="hero-sub">Optimized out of the box. Press <kbd>Right Shift</kbd> in-game to open your mods, <kbd>C</kbd> to zoom.</p>
             <div class="stat-row">
-              <div class="stat"><b id="stat-modules" data-counts='{"1.21.1":32,"1.21.10":83,"1.21.11":83,"1.21.4":81,"1.21.5":81,"1.21.8":83,"1.8.9":24,"26.1":83,"26.2":83,"26.3":81,"26.4":81}'>83</b><span>In-game modules</span></div>
+              <div class="stat"><b id="stat-modules" data-counts='{"1.21.1":32,"1.21.10":84,"1.21.11":84,"1.21.4":82,"1.21.5":82,"1.21.8":84,"1.8.9":24,"26.1":84,"26.2":84,"26.3":82,"26.4":82}'>84</b><span>In-game modules</span></div>
               <div class="stat"><b id="stat-boost">6</b><span>Performance mods</span></div>
               <button class="stat stat-points" data-page="shop"><b id="stat-points">—</b><span>Slimepoints</span></button>
+            </div>
+            <div class="home-tiles" id="home-tiles">
+              <button class="ht-tile shop" data-ht-go="shop"><span class="ht-pic" id="ht-shop"></span><span class="ht-text"><small>Today in the shop</small><b id="ht-shop-name">Item Shop</b></span></button>
+              <button class="ht-tile hide" data-ht-go="hideout"><span class="ht-text"><small>Slime Hideout</small><b id="ht-hide">Build your own place</b></span></button>
+              <button class="ht-tile pass" data-ht-go="rewards"><span class="ht-text"><small>Apex Pass</small><b id="ht-pass">Level 1</b><i><u id="ht-pass-bar"></u></i></span></button>
             </div>
             <div class="addon" id="addon-wavey">
               <span class="addon-icon"><svg viewBox="0 0 24 24"><path d="M6 3h12v4c-1.5 2-1.5 4 0 6s1.5 4 0 6v2c-2-1-4 1-6 0s-4 1-6 0v-2c1.5-2 1.5-4 0-6s-1.5-4 0-6z"/></svg></span>
@@ -360,13 +372,21 @@
             <div><b id="wallet-points">0</b><small>Slimepoints</small></div>
           </div>
         </div>
+        <div class="shop-tabs-row"><div class="seg" id="shop-tabs"><i class="seg-pill"></i>
+          <button class="active" data-st="items"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Item Shop</span></button>
+          <button data-st="deco"><svg viewBox="0 0 24 24"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Decorations</span><i class="new">NEW</i></button>
+          <button data-st="plus"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span>Slime+</span></button>
+          <button data-st="earn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h4.5a1.8 1.8 0 0 1 0 3.6H9"/></svg><span>Free Slimepoints</span></button>
+        </div></div>
         <div class="scroll" id="shop-scroll">
           <div class="offline-banner hidden" id="shop-offline">
             <svg viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 4.2-2.6M19 13a10 10 0 0 0-2.4-1.7M2 9.5a15 15 0 0 1 4.6-2.8M22 9.5A15 15 0 0 0 11 5.1"/></svg>
             <div><b>Slime server unreachable</b><span id="shop-offline-msg">Purchases need a connection. Check the server address in Settings.</span></div>
             <button class="btn btn-ghost" id="shop-retry">Retry</button>
           </div>
-          <div id="wheel-card"></div>
+          <div data-part="items"><button class="plus-strip" id="plus-strip"><span class="ps-star">★</span><span><b>Slime+</b><small>2× Slimepoints, golden badge, custom nametag – yours forever</small></span><em>See everything</em></button><div id="shop-sections"></div></div>
+          <div data-part="deco" class="hidden" id="shop-deco"></div>
+          <div data-part="plus" class="hidden">
           <div class="plus-card" id="plus-card">
             <div class="plus-shine"></div>
             <img class="plus-badge" id="plus-badge" alt="" />
@@ -392,14 +412,23 @@
               <div class="perk"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8l1.5 3 3 .5-2.2 2 .6 3L19 15l-2.9 1.5.6-3-2.2-2 3-.5z"/></svg><div><b>★ Slime+ rank</b><span>Shown in friend lists and on your profile card</span></div></div>
             </div>
           </div>
-          <div id="discord-link-card"></div>
+          </div>
+          <div data-part="earn" class="hidden">
+            <div id="wheel-card"></div>
           <div class="earn-row">
             <div class="earn" id="earn-daily"><b>+100–300</b><span>Daily login streak</span></div>
             <div class="earn" id="earn-play"><b>+25</b><span>Every 10 minutes in-game</span></div>
             <div class="earn" id="earn-plus"><b>2×</b><span>With Slime+</span></div>
           </div>
-          <div id="shop-sections"></div>
+            <div id="discord-link-card"></div>
+          </div>
         </div>
+      </section>
+
+      <!-- ======================================================== HIDEOUT -->
+      <section class="page" id="page-hideout">
+        <div class="page-head"><div><h2>Slime Hideout</h2><p>Your own place in the sky: build it, decorate it, show your trophies – friends come over with one click.</p></div></div>
+        <div class="scroll" id="hideout-scroll"><div id="hideout-body"></div></div>
       </section>
 
       <!-- ======================================================== FRIENDS -->
@@ -1286,6 +1315,8 @@
   <script src="achievements.js"></script>
   <script src="configeditor.js"></script>
   <script src="community.js"></script>
+  <script src="tournament.js"></script>
+  <script src="hideouts.js"></script>
   <script src="emotebuilder.js"></script>
   <script src="cloud.js"></script>
   <script src="importer.js"></script>

@@ -65,6 +65,7 @@ public class SlimeClient {
             net.slimeclient.cosmetic.ChatNames.refresh(client);
             checkKill(client);
             net.slimeclient.cosmetic.DeathFxRenderer.tick(client);
+            net.slimeclient.net.TournamentFeed.tick(); // 2.42
             reportActivity(client);
         });
 
@@ -72,6 +73,7 @@ public class SlimeClient {
             Minecraft mc = Minecraft.getInstance();
             if (mc.options.hideGui || mc.screen instanceof HudEditorScreen) return;
             ModuleManager.renderHud(ctx, false);
+            net.slimeclient.gui.TournamentShow.draw(ctx, mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight()); // 2.42
         });
 
         net.slimeclient.platform.Hooks.STOPPING.add(client -> {
@@ -81,6 +83,7 @@ public class SlimeClient {
         });
 
         if (Boolean.getBoolean("slimeclient.uitest")) DevUiTest.register();
+        if (Boolean.getBoolean("slimeclient.tourtest")) DevTourTest.register(); // 2.42 dev: -Ptourtest
         if (Boolean.getBoolean("slimeclient.audit")) {
             org.spongepowered.asm.mixin.MixinEnvironment.getCurrentEnvironment().audit();
         }

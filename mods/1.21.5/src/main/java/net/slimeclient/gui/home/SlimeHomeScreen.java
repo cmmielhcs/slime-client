@@ -27,7 +27,10 @@ import net.slimeclient.lyrics.LyricsTextures;
 import net.slimeclient.lyrics.MediaSession;
 import net.slimeclient.module.ModuleManager;
 import net.slimeclient.net.Party;
+import net.slimeclient.gui.TournamentCard;
+import net.slimeclient.gui.TournamentShow;
 import net.slimeclient.net.SlimeNet;
+import net.slimeclient.net.TournamentFeed;
 import net.slimeclient.util.Anim;
 import net.slimeclient.util.UiSound;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -318,10 +321,26 @@ public class SlimeHomeScreen extends Screen {
         float w = wardrobeAnim.value;
         if (w < 0.99f) drawPlay(ctx, 1 - w);
         if (w > 0.01f) drawWardrobe(ctx, w);
-        if (serversAnim.value > 0.01f) drawServers(ctx, serversAnim.value);
-        if (addAnim.value > 0.01f) drawAdd(ctx, addAnim.value);
-        if (popupAnim.value > 0.01f) drawGear(ctx, popupAnim.value);
+        if (serversAnim.value > 0.01f) { // popups above the cards
+            ctx.pose().pushPose();
+            ctx.pose().translate(0, 0, 100);
+            drawServers(ctx, serversAnim.value);
+            ctx.pose().popPose();
+        }
+        if (addAnim.value > 0.01f) { // popups above the cards
+            ctx.pose().pushPose();
+            ctx.pose().translate(0, 0, 200);
+            drawAdd(ctx, addAnim.value);
+            ctx.pose().popPose();
+        }
+        if (popupAnim.value > 0.01f) { // popups above the cards
+            ctx.pose().pushPose();
+            ctx.pose().translate(0, 0, 300);
+            drawGear(ctx, popupAnim.value);
+            ctx.pose().popPose();
+        }
         drawToast(ctx);
+        TournamentShow.draw(ctx, width, height);
 
         if (fadeIn && !cameBack) {
             float f = 1 - Math.min(1, since() / 0.9f);
@@ -497,7 +516,8 @@ public class SlimeHomeScreen extends Screen {
         String[] tabs = {"Play", "Wardrobe", "Marketplace"};
         float total = 0;
         for (String t : tabs) total += width(t) + 22;
-        float tx = width / 2f - total / 2;
+        float tabsX = Math.max(30 + width("SLIME CLIENT"), Math.min(width / 2f - total / 2, width - 160 - width(minecraft.getUser().getName()) - total));
+        float tx = tabsX;
         for (int i = 0; i < tabs.length; i++) {
             String t = tabs[i];
             float tw = width(t) + 22;
@@ -515,7 +535,7 @@ public class SlimeHomeScreen extends Screen {
         }
         // the underline slides between Play and Wardrobe
         float p = tabAnim.value;
-        float x0 = width / 2f - total / 2, w0 = width(tabs[0]) + 22, w1 = width(tabs[1]) + 22;
+        float x0 = tabsX, w0 = width(tabs[0]) + 22, w1 = width(tabs[1]) + 22;
         float ux = x0 + p * w0, uw = (w0 + (w1 - w0) * p) * 0.5f;
         roundRect(ctx, ux + ((w0 + (w1 - w0) * p) - uw) / 2, y + 15, uw, 1.5f, 0.75f, alpha(ACCENT, e));
 
@@ -538,6 +558,8 @@ public class SlimeHomeScreen extends Screen {
         iconButton(ctx, rx, y, 14, 2, e, b -> minecraft.setScreen(ClickGuiScreen.at("Friends"))); // friends
         rx -= 20;
         iconButton(ctx, rx, y, 14, 3, e, b -> DiscordLink.start(this::say)); // Discord
+        rx -= 20;
+        iconButton(ctx, rx, y, 14, 5, e, b -> net.slimeclient.gui.HideoutScreen.open(this)); // your hideout, your clan's and your friends'
     }
 
     /** Small round icon buttons: 1 gear, 2 friends, 3 Discord, 4 close. */
@@ -566,6 +588,16 @@ public class SlimeHomeScreen extends Screen {
                 roundRect(ctx, cx - 3.2f, cy - 1.2f, 2, 2.4f, 1, 0xFF0D1210);
                 roundRect(ctx, cx + 1.2f, cy - 1.2f, 2, 2.4f, 1, 0xFF0D1210);
             }
+            case 5 -> { // a house: the Slime Hideouts
+                var hm = ctx.pose();
+                hm.pushPose();
+                hm.translate(cx, cy - 1.2f, 0);
+                hm.mulPose(com.mojang.math.Axis.ZP.rotation((float) Math.toRadians(45)));
+                roundRect(ctx, -3.6f, -3.6f, 7.2f, 7.2f, 1, col);
+                hm.popPose();
+                roundRect(ctx, cx - 4, cy - 1, 8, 6, 1, col);
+                roundRect(ctx, cx - 1.2f, cy + 1.6f, 2.4f, 3.4f, 0.6f, 0xFF0D1210);
+            }
             default -> { // close: an X
                 var m = ctx.pose();
                 m.pushPose();
@@ -587,6 +619,7 @@ public class SlimeHomeScreen extends Screen {
         drawMusic(ctx, enter(0.35f) * a);
         drawAccount(ctx, enter(0.4f) * a);
         drawRightPanel(ctx, enter(0.3f) * a);
+        drawTournament(ctx, enter(0.45f) * a);
         // the hint under the skin
         float ha = enter(1.2f) * a * 0.7f;
         if (party.isEmpty()) centeredText(ctx, "Click your skin to change your look, hold to pick it up", skinCx(), skinFoot() + 6, textAlpha(SUBTEXT, ha), 0.75f, false);
@@ -686,6 +719,26 @@ public class SlimeHomeScreen extends Screen {
         hit(sx + half, y + 6, half, 15, b -> { multi = true; lastMulti = true; });
         if (multi) drawMulti(ctx, x, y, w, h, e);
         else drawSingle(ctx, x, y, w, h, e);
+    }
+
+    /** 2.42: the pushed tournament, above Singleplayer / Multiplayer (TournamentCard). */
+    private void drawTournament(GuiGraphics ctx, float e) {
+        TournamentFeed.Tournament t = TournamentFeed.current;
+        if (t == null || e <= 0.01f) return;
+        float w = Math.min(196, width * 0.32f), h = TournamentCard.height(t), x = width - w - 10 + (1 - e) * 24, y = height - 132 - 10 - 6 - h;
+        glow(ctx, x, y, w, h, 8, alpha(TournamentCard.color(t), (t.started() ? 0.55f : t.ended() ? 0.12f : 0.28f) * e), t.started() ? 9 : 6);
+        card(ctx, x, y, w, h, e);
+        for (TournamentCard.Area a : TournamentCard.draw(ctx, t, x, y, w, e, mouseX, mouseY, since(), this::say, this::join)) {
+            hit(a.x(), a.y(), a.w(), a.h(), b -> a.run().run());
+            if (a.main()) tourHit = hits.get(hits.size() - 1);
+        }
+    }
+
+    private Hit tourHit;
+
+    /** dev (-Phometest): the JOIN NOW click. */
+    public void devJoinTournament() {
+        if (tourHit != null) tourHit.action().accept(0);
     }
 
     private void drawSingle(GuiGraphics ctx, float x, float y, float w, float h, float e) {

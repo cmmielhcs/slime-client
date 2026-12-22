@@ -25,7 +25,7 @@ public final class WorldHost {
 
     public static boolean canHost(Minecraft mc) {
         // the offline edition has no Slime server to tunnel through
-        return mc.hasSingleplayerServer() && mc.player != null && !Boolean.getBoolean("slimeclient.offline");
+        return mc.hasSingleplayerServer() && !net.slimeclient.hideout.Hideout.inside() && mc.player != null && !Boolean.getBoolean("slimeclient.offline");
     }
 
     /** Opens the world for friends, or closes it again. */

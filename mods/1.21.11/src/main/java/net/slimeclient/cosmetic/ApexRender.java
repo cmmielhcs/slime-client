@@ -18,6 +18,7 @@ public final class ApexRender {
 
     static Identifier texture(int i, Identifier skin) {
         if (i == ApexOut.SKIN) return skin;
+        if (i <= DecoModels.ATLAS) return net.slimeclient.hideout.DecoTextures.get(i); // 2.43: hideout decorations
         String[] names = ApexData.textures;
         if (i < 0 || i >= names.length) return AuraTextures.white();
         if (tex == null || tex.length != names.length) tex = new Identifier[names.length];
@@ -32,7 +33,7 @@ public final class ApexRender {
             if (t == null) continue;
             RenderType rt = switch (b.kind) {
                 case ApexData.CLEAR -> RenderTypes.entityTranslucent(t);
-                case ApexData.ADD -> RenderTypes.eyes(t);
+                case ApexData.ADD -> b.tex <= DecoModels.ATLAS ? RenderTypes.entityTranslucentEmissive(t) : RenderTypes.eyes(t); // 2.43: soft light around decorations
                 default -> RenderTypes.entityCutoutNoCull(t);
             };
             boolean lit = b.kind == ApexData.SOLID || b.kind == ApexData.CLEAR;

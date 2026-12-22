@@ -157,7 +157,7 @@ public final class WorldMap {
     private static final java.util.HashMap<Long, Long> SCANNED = new java.util.HashMap<>();
 
     public static void tick(Minecraft mc) {
-        if (mc.level == null || mc.player == null) return;
+        if (mc.level == null || mc.player == null || net.slimeclient.hideout.Hideout.inside()) return;
         try {
             int pcx = mc.player.getBlockX() >> 4, pcz = mc.player.getBlockZ() >> 4;
             Layer surf = layer(false);

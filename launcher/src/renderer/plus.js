@@ -274,7 +274,7 @@
       show: async () => { go('wardrobe'); tab('nametag'); }, target: () => q('#wardrobe-tabs [data-tab="nametag"]') },
     { title: 'Song on your nametag', text: 'You can customize the song on your nametag in-game – show what you are listening to, with lyrics and styles.', icon: '♪' },
     { title: '2× Slimepoints', text: 'From now on everything counts double: the daily login streak and every 10 minutes in game.',
-      show: async () => { go('shop'); await wait(250); const r = q('.earn-row'); if (r) r.scrollIntoView({ block: 'center', behavior: 'smooth' }); await wait(450); },
+      show: async () => { go('shop'); if (window.ShopTabs) ShopTabs.show('earn'); await wait(250); const r = q('.earn-row'); if (r) r.scrollIntoView({ block: 'center', behavior: 'smooth' }); await wait(450); },
       target: () => q('.earn-row'), run: countUp },
     { title: 'Profile card styles', text: 'Aurora, Sparkle, the animations, animated borders and all themes – unlocked. Make your card shine.',
       show: async () => { if (window.P && P.showUnlockStars) P.showUnlockStars(true); go('profile'); const el = await waitFor('#pe-anims .pe-chip'); if (el) { el.closest('.pe-sec').scrollIntoView({ block: 'center' }); await wait(300); } },

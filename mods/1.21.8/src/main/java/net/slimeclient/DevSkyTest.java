@@ -224,121 +224,6 @@ final class DevSkyTest {
         }
     }
 
-    /** SLIME_BOTTEST=1 as well: the server commands in a hosted world, then the PvP Bot through totem, death and respawn. */
-    private static net.minecraft.world.phys.Vec3 kbFrom;
-
-    private static void botTest(Minecraft mc, int w) {
-        var b = ModuleManager.PVP_BOT;
-        var cmd = mc.player.connection;
-        var server = mc.getSingleplayerServer();
-        var bot = b.bot();
-        switch (w) {
-            case 20 -> {
-                cmd.sendCommand("time set noon");
-                cmd.sendCommand("fill ~-12 ~-1 ~-12 ~12 ~-1 ~12 smooth_stone");
-                cmd.sendCommand("fill ~-12 ~ ~-12 ~12 ~8 ~12 air");
-                cmd.sendCommand("item replace entity @s weapon.mainhand with minecraft:netherite_sword");
-                mc.player.setXRot(8);
-                ModuleManager.SKY.setEnabled(false);
-                var root = server.getCommands().getDispatcher().getRoot();
-                SlimeClient.LOG.info("Bot test: commands op={} deop={} ban={} whitelist={}", root.getChild("op") != null, root.getChild("deop") != null, root.getChild("ban") != null, root.getChild("whitelist") != null);
-                net.slimeclient.world.WorldHost.toggle(mc);
-            }
-            case 30 -> {
-                SlimeClient.LOG.info("Bot test: host permissions {}", server.getProfilePermissions(mc.player.getGameProfile()));
-                b.armor.set("Diamond");
-                b.held.set("Netherite Sword");
-                b.totems.set(true);
-                b.totemCount.set(1.0);
-                b.knockback.set(1.0);
-                b.raiseShield.set(false);
-                b.setEnabled(true);
-            }
-            case 50 -> {
-                SlimeClient.LOG.info("Bot test: spawned={} skin same={} health={} totems={}", bot != null, bot != null && bot.getSkin().equals(mc.player.getSkin()), bot == null ? 0 : bot.getHealth(), bot == null ? 0 : bot.totems());
-                shot(mc, "sky_b1_spawn.png");
-            }
-            case 100 -> {
-                b.knockback.set(0.0);
-                b.moveHere.set(true);
-            }
-            case 600 -> {
-                b.armor.set("Netherite");
-                b.held.set("Netherite Axe");
-                b.totems.set(false);
-            }
-            case 610 -> shot(mc, "sky_b5_netherite.png");
-            case 620 -> {
-                b.armor.set("Diamond");
-                b.knockback.set(1.0);
-                b.movement.set("Stands Still");
-                b.raiseShield.set(true);
-                b.moveHere.set(true);
-            }
-            case 650 -> {
-                shot(mc, "sky_b6_shield.png");
-                float before = bot.getHealth();
-                mc.gameMode.attack(mc.player, bot);
-                SlimeClient.LOG.info("Bot test: shield up={} sword damage={}", bot.shieldUp(), before - bot.getHealth());
-                cmd.sendCommand("item replace entity @s weapon.mainhand with minecraft:netherite_axe");
-            }
-            case 670 -> {
-                mc.gameMode.attack(mc.player, bot);
-                SlimeClient.LOG.info("Bot test: axe, shield up after hit={}", bot.shieldUp());
-            }
-            case 675 -> {
-                SlimeClient.LOG.info("Bot test: shield lowered={}", !bot.isUsingItem());
-                shot(mc, "sky_b7_broken.png");
-            }
-            case 680 -> {
-                b.raiseShield.set(false);
-                b.moveHere.set(true);
-            }
-            case 690 -> {
-                kbFrom = bot.position();
-                mc.gameMode.attack(mc.player, bot);
-            }
-            case 720 -> {
-                SlimeClient.LOG.info("Bot test: knockback plain hit moved {} blocks", kbFrom.distanceTo(bot.position()));
-                b.moveHere.set(true);
-            }
-            case 730 -> {
-                kbFrom = bot.position();
-                mc.player.setSprinting(true);
-                mc.gameMode.attack(mc.player, bot);
-            }
-            case 760 -> {
-                SlimeClient.LOG.info("Bot test: knockback sprint hit moved {} blocks", kbFrom.distanceTo(bot.position()));
-                b.movement.set("Walks To You");
-                bot.place(mc.player.position().add(0, 0, 9), 0);
-            }
-            case 764 -> SlimeClient.LOG.info("Bot test: distance before walking {}", bot.distanceTo(mc.player));
-            case 776 -> shot(mc, "sky_b8_walking.png");
-            case 810 -> {
-                SlimeClient.LOG.info("Bot test: distance after walking {}", bot.distanceTo(mc.player));
-                shot(mc, "sky_b9_arrived.png");
-                b.movement.set("Back To Its Spot");
-                b.setEnabled(false);
-                mc.stop();
-            }
-            default -> {}
-        }
-        if (bot == null || w < 60 || w >= 590) return;
-        if (w % 14 == 4) {
-            int before = bot.totems();
-            boolean alive = !bot.isDeadOrDying();
-            mc.gameMode.attack(mc.player, bot);
-            SlimeClient.LOG.info("Bot test: tick {} health {} shield {} totems {} hurt {} pos {}", w, bot.getHealth(), bot.getAbsorptionAmount(), bot.totems(), bot.hurtTime, bot.position());
-            if (before > bot.totems()) popAt = w;
-            if (alive && bot.isDeadOrDying()) deadAt = w;
-            if (hitShot == 0) hitShot = w;
-        }
-        if (hitShot > 0 && w == hitShot + 3) shot(mc, "sky_b2_hit.png");
-        if (popAt > 0 && w == popAt + 6) shot(mc, "sky_b3_totem.png");
-        if (deadAt > 0 && w == deadAt + 12) shot(mc, "sky_b4_dead.png");
-        if (deadAt > 0 && w == deadAt + 60) SlimeClient.LOG.info("Bot test: respawned health {} totems {}", bot.getHealth(), bot.totems());
-    }
-
     private static int hitShot, popAt, deadAt;
 
     /** SLIME_GUIPERF=1 as well: frames per second of the menu, Solid against Liquid Glass. */
@@ -549,10 +434,6 @@ final class DevSkyTest {
         }
         if (System.getenv("SLIME_WORDTEST") != null) {
             wordTest(mc, w);
-            return;
-        }
-        if (System.getenv("SLIME_BOTTEST") != null) {
-            botTest(mc, w);
             return;
         }
         if (System.getenv("SLIME_LYRICTEST") != null) {

@@ -67,6 +67,12 @@
    "on": false
   },
   {
+   "name": "Chest Search",
+   "desc": "Remembers what is in the chests you opened. Press O and type an item to see where it is. Only in your own worlds and friends' worlds.",
+   "cat": "Player",
+   "on": true
+  },
+  {
    "name": "Chunk Borders",
    "desc": "Glowing lines around the chunk you are standing in, with the chunks around it.",
    "cat": "Render",
@@ -319,6 +325,12 @@
    "on": true
   },
   {
+   "name": "Party Pings",
+   "desc": "Look at a place and press G: everyone in your party sees a mark there. Hold G to choose danger, loot or help. Off on servers that don't allow it.",
+   "cat": "Player",
+   "on": true
+  },
+  {
    "name": "Ping",
    "desc": "Shows your latency to the server.",
    "cat": "HUD",
@@ -328,12 +340,6 @@
    "name": "Potion Effects",
    "desc": "Lists your active effects with icons and remaining time.",
    "cat": "HUD",
-   "on": false
-  },
-  {
-   "name": "PvP Bot",
-   "desc": "Spawns a bot with your skin that only you can see. It takes hits like a player, can hold up a shield or walk to you, to practise PvP on.",
-   "cat": "Player",
    "on": false
   },
   {

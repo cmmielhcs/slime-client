@@ -500,6 +500,8 @@ function go(page) {
   if (page === 'rewards' && window.R) R.openRewards();
   if (page === 'clips' && window.R) R.renderClips();
   if (page === 'servers' && window.SB) SB.open();
+  if (page === 'hideout' && window.Hideouts) Hideouts.open();
+  if (page === 'shop' && window.Hideouts) Hideouts.refreshShop();
   if (page === 'community' && window.CM) CM.open();
   if (page === 'quests' && window.ACH) ACH.load();
 }
@@ -713,13 +715,18 @@ $('#play-btn').addEventListener('click', async () => {
     if (!(await api.game.stop())) { state.stopping = false; setPlay('idle'); }
     return;
   }
+  playGame(() => api.game.launch());
+});
+
+/** Starts the game with the Play button showing it; `start` launches it (Play, or straight onto a server). */
+async function playGame(start) {
   if (state.busy || state.running) return;
   window.sfx.ui('launch');
   state.busy = true;
   setPlay('busy');
   setStatus('Preparing...', null);
   try {
-    await api.game.launch();
+    await start();
     state.running = true;
     setPlay('running');
     shareMyPack(false);
@@ -730,7 +737,7 @@ $('#play-btn').addEventListener('click', async () => {
   } finally {
     state.busy = false;
   }
-});
+}
 
 api.game.onProgress((p) => {
   if (!state.busy) return;
@@ -2785,6 +2792,7 @@ async function refreshAccount(reconnect = false, { quiet = false } = {}) {
   if (quiet && json === lastAccountJson && Date.now() - lastAccountAt < 60000) return state.account;
   lastAccountJson = json; lastAccountAt = Date.now();
   renderAccount();
+  if (window.HomeTournament) HomeTournament.refresh();
   return state.account;
 }
 
@@ -2854,6 +2862,7 @@ function renderAccount() {
   showCapeNews();
   if (window.R) R.onAccount();
   if (window.L) L.onAccount();
+  if (window.Hideouts) Hideouts.tiles();
 }
 
 // ===================================================================== cosmetic previews

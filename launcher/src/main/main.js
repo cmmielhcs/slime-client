@@ -296,6 +296,14 @@ ipcMain.handle('discord:openLink', (_e, url) => {
   return true;
 });
 
+// 2.42: a tournament's Discord server – only invite links, checked by the Slime server and again here
+ipcMain.handle('discord:openInvite', (_e, url) => {
+  if (typeof url !== 'string' || !/^https:\/\/discord\.gg\/[\w-]{2,40}$/.test(url)) return false;
+  if (process.env.SLIME_SHOTS && !app.isPackaged) return true; // UI tests never open the real browser
+  shell.openExternal(url);
+  return true;
+});
+
 // Discord status while the game runs, fed by the mod's "[SlimeRPC]" log lines.
 function gameActivity(version, line) {
   const m = /\[SlimeRPC\] (\S+)/.exec(line);
@@ -582,7 +590,8 @@ ipcMain.handle('host:join', async (_e, hostUuid, launch) => {
   const port = await hosting.joinWorld(String(hostUuid || ''));
   const address = `127.0.0.1:${port}`;
   if (!launch || game.isRunning()) return { address, running: true };
-  await startGame(address);
+  // 2.43: the game knows whose world this is (party pings and the chest search work there)
+  await startGame(address, { friendWorld: `${String(hostUuid)}@${address}` });
   return { address, running: false };
 });
 // 2.28: the server browser – live status pings, and adding a server to the shared list
@@ -594,6 +603,12 @@ ipcMain.handle('game:join', (_e, address) => {
   const a = String(address || '').trim();
   if (!/^[\w.-]+(:\d{1,5})?$/.test(a)) throw new Error('That server address is not valid.');
   return startGame(a);
+});
+
+// 2.43: the Hideout page – the game starts right in a hideout (u:<player> or c:<clan>)
+ipcMain.handle('game:hideout', (_e, key) => {
+  if (!/^[uc]:[A-Za-z0-9-]{1,40}$/.test(String(key))) throw new Error('That hideout does not exist.');
+  return startGame(null, { hideout: String(key) });
 });
 
 /** The mod polls for this file; written under another name first, so it never reads half an answer. */
@@ -620,10 +635,13 @@ async function startGame(join, opts = {}) {  const authorization = await auth.la
   const prof = packs.profile(s.pack ? `pack:${s.pack}` : s.version), mc = prof.mc;
   const slimeMod = game.SLIME_MOD_VERSIONS.includes(mc) && (!prof.pack || (Boolean(game.slimeJar(mc, prof.loader)) && prof.pack.slimeMod !== false));
   if (opts.benchmark && !slimeMod) throw new Error(`The FPS test needs the Slime mod – this version or loader doesn't have it (or "Use Slime Mods" is off).`);
+  if (opts.hideout && !slimeMod) throw new Error(`Hideouts need the Slime mod – this version or loader doesn't have it (or "Use Slime Mods" is off).`);
   await game.launch(authorization, {
     slimeArgs: slime.gameArgs(),
     join,
     benchmark: opts.benchmark || null,
+    hideout: opts.hideout || null,
+    friendWorld: opts.friendWorld || null,
     // 2.25: mods that would crash the game – take them out, start anyway or stop
     onConflicts: (list, where) => askRenderer({ kind: 'modConflicts', list, mc: where.mc, pack: prof.pack ? prof.pack.name : null }),
     onProgress: (p) => {

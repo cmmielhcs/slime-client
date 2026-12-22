@@ -420,6 +420,9 @@ async function claimQuest(id) {
 // ---------------------------------------------------------------- 2.18: pass, streak, crates, outfits, party, waypoints, stats
 // One allowlisted call for the newer routes. When the answer is (or carries) the account, it is saved like every other change.
 const ROUTES = [
+  // 2.43: Slime Hideouts and their decorations
+  'GET /api/decos', 'GET /api/hideout', 'POST /api/deco/buy', 'POST /api/hideout/settings', 'POST /api/hideout/builder', 'POST /api/hideout/template',
+  'POST /api/hideout/find', 'POST /api/hideout/tv', 'POST /api/hideout/tv/get', 'POST /api/admin/hideout/block',
   'POST /api/wishlist', 'GET /api/streak', 'POST /api/streak/seen', 'POST /api/crates/open', 'GET /api/crates/odds',
   'GET /api/pass', 'POST /api/pass/buy', 'POST /api/pass/claim', 'POST /api/pass/seen', 'POST /api/pass/gift-seen', 'POST /api/admin/pass',
   'POST /api/outfits/save', 'POST /api/outfits/rename', 'POST /api/outfits/delete', 'POST /api/outfits/apply',
@@ -451,7 +454,7 @@ const ROUTES = [
   'GET /api/clan/chat', 'POST /api/clan/chat', 'POST /api/clan/chat/delete', 'POST /api/clan/war/request', 'POST /api/clan/war/answer', 'POST /api/clan/war/cancel',
   // 2.29.1: owner clan moderation (ban a clan's name + tag, own blocked words)
   'GET /api/admin/clans', 'POST /api/admin/clans/ban', 'POST /api/admin/clans/words',
-  'GET /api/tournaments', 'POST /api/tournaments/join', 'POST /api/admin/tournament', 'POST /api/admin/tournament/status',
+  'GET /api/tournaments', 'GET /api/tournaments/featured', 'POST /api/admin/tournament/push', 'POST /api/tournaments/join', 'POST /api/admin/tournament', 'POST /api/admin/tournament/status',
   'POST /api/admin/tournament/results', 'POST /api/admin/tournament/delete',
   'GET /api/trade', 'POST /api/trade/start', 'POST /api/trade/offer', 'POST /api/trade/ready', 'POST /api/trade/confirm', 'POST /api/trade/cancel',
   'GET /api/polls', 'POST /api/polls/vote', 'POST /api/admin/poll', 'POST /api/admin/poll/close', 'POST /api/notices/seen',

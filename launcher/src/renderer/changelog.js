@@ -1,6 +1,41 @@
 // Generated from tools/changelog.json by tools/gen-changelog.py – edit that file.
 window.SLIME_CHANGELOG = [
   {
+    "version": "2.43.0",
+    "date": "22 Dec 2026",
+    "changes": [
+      "Slime Hideouts: your own place in the sky - build it in Creative, choose sky and music, and enter it from the launcher or the Slime menu (Minecraft 1.21.4 and newer)",
+      "Clan Hideout: a big one for your whole clan that grows with its level - the leader and moderators choose who can build",
+      "Visit your friends with one click: visitors can look around, chat and play, but can never change anything",
+      "55 animated 3D decorations with lights and particles, new ones in the shop every day - and a trophy room with your statue, badges, tournament cups and a TV for your clips",
+      "Party Pings: look at a place and press G, your whole party sees it (off on servers that don't allow it)",
+      "Chest Search: press O and type an item to find the chest it is in (only your own worlds and friends' worlds)",
+      "A prettier launcher: names under the side icons, a new Home, a bigger shop with its own tabs and a Hideout page",
+      "Removed: the PvP Bot module"
+    ]
+  },
+  {
+    "version": "2.42.0",
+    "date": "22 Dec 2026",
+    "changes": [
+      "Tournaments on the start screen: see the next tournament with a countdown and join the server with one click - in the launcher, the Slime menu and Slime Client Legacy",
+      "Join a tournament's Discord server right from its card",
+      "Earn extra Slimepoints while you play on the tournament's server",
+      "Winner shows: a trophy with confetti for 1st, 2nd and 3rd place, and a podium in the launcher",
+      "Fixed: world pictures in the Slime menu turned pink after opening the world list"
+    ]
+  },
+  {
+    "version": "2.41.0",
+    "date": "17 Dec 2026",
+    "changes": [
+      "Launcher performance: pick Low, Normal or High in the first-start setup and change it any time in Settings",
+      "Low: no animations, no blur, still background and 3D previews - the launcher never lags, even on old PCs",
+      "High: glowing cards, a light that follows your mouse, springy buttons and smooth page moves",
+      "Faster for everyone: the Shop and Wardrobe open quicker and nametag previews use much less CPU"
+    ]
+  },
+  {
     "version": "2.40.0",
     "date": "15 Dec 2026",
     "changes": [

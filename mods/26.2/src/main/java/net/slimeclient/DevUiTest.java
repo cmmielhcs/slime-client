@@ -126,6 +126,10 @@ final class DevUiTest {
             }
             return;
         }
+        if (DevPlaceTest.ON) {
+            DevPlaceTest.tick(mc, world);
+            return;
+        }
         if (DevBlurTest.ON) {
             DevBlurTest.tick(mc, world);
             return;
